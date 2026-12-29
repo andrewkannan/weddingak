@@ -56,26 +56,13 @@
 
     <section id="dashboard-section" hidden>
       <div class="stats-grid" id="stats-grid">
-        <div class="stat-card"><div class="stat-label">Total Pax Attending</div><div class="stat-value" id="st-pax">0</div></div>
-        <div class="stat-card"><div class="stat-label">Session 1 (5–7 PM)</div><div class="stat-value" id="st-s1">0</div></div>
-        <div class="stat-card"><div class="stat-label">Session 2 (7:30–10:30 PM)</div><div class="stat-value" id="st-s2">0</div></div>
-        <div class="stat-card"><div class="stat-label">Shuttle Pax</div><div class="stat-value" id="st-shuttle">0</div></div>
-        <div class="stat-card"><div class="stat-label">Declined</div><div class="stat-value" id="st-declined">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total RSVPs</div><div class="stat-value" id="st-responses">0</div></div>
+        <div class="stat-card"><div class="stat-label">Total Guests (Pax)</div><div class="stat-value" id="st-pax">0</div></div>
       </div>
 
       <div class="toolbar">
         <div class="toolbar-filters">
           <input type="search" id="filter-search" placeholder="Search name, phone, code..." aria-label="Search RSVPs">
-          <select id="filter-attending" aria-label="Filter by attendance">
-            <option value="all">All Responses</option>
-            <option value="yes">Attending Only</option>
-            <option value="no">Declined Only</option>
-          </select>
-          <select id="filter-session" aria-label="Filter by session">
-            <option value="all">All Sessions</option>
-            <option value="session_1">Session 1 (5–7 PM)</option>
-            <option value="session_2">Session 2 (7:30–10:30 PM)</option>
-          </select>
         </div>
         <a href="/api/admin/rsvps.csv" class="btn btn-primary btn-sm" download="wedding-rsvps.csv">Export CSV</a>
       </div>
@@ -85,12 +72,10 @@
           <thead>
             <tr>
               <th>Code</th>
-              <th>Guest</th>
-              <th>Status</th>
-              <th>Session</th>
+              <th>Name</th>
+              <th>Phone</th>
               <th>Pax</th>
-              <th>Transport</th>
-              <th>Dietary &amp; Wishes</th>
+              <th>Wishes</th>
               <th>Actions</th>
             </tr>
           </thead>

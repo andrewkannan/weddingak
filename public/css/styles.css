@@ -1380,3 +1380,253 @@ dialog::backdrop {
   font-size: 0.875rem;
   color: var(--ink-secondary);
 }
+
+/* =========================================================
+   SPECIAL EFFECTS, TRANSITIONS & MOTIONS
+   ========================================================= */
+
+/* 1. Luxury Wax-Seal Envelope Entrance */
+.envelope-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.envelope-cover.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-panel {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  background: radial-gradient(circle at center, #fdfaf4 0%, #efe6d6 100%);
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.envelope-top {
+  top: 0;
+  border-bottom: 1px solid rgba(194, 168, 120, 0.55);
+  box-shadow: 0 8px 30px rgba(58, 54, 49, 0.08);
+}
+
+.envelope-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(194, 168, 120, 0.35);
+}
+
+.envelope-cover.is-opening .envelope-top {
+  transform: translateY(-102%);
+}
+
+.envelope-cover.is-opening .envelope-bottom {
+  transform: translateY(102%);
+}
+
+.envelope-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.envelope-cover.is-opening .envelope-center {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.envelope-eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.envelope-names {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+.envelope-date {
+  margin: 0.25rem 0 2rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.wax-seal-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 253, 249, 0.7);
+  background: radial-gradient(circle at 32% 30%, #d4b988 0%, #b39258 65%, #95753f 100%);
+  color: #fffdf9;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(92, 74, 42, 0.3), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 16px 38px rgba(92, 74, 42, 0.38), inset 0 2px 8px rgba(255, 255, 255, 0.45);
+}
+
+.wax-seal-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(194, 168, 120, 0.55);
+  animation: seal-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.wax-seal-monogram {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.wax-seal-cta {
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+@keyframes seal-pulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* 2. Ambient Floating Petals & Gold Motes */
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* 3. Botanical Sway & Hero Entrance */
+@keyframes botanical-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.botanical-tl {
+  transform-origin: top left;
+  animation: botanical-sway 7s ease-in-out infinite;
+}
+
+.botanical-tr {
+  transform-origin: top right;
+  animation: botanical-sway 7s ease-in-out infinite reverse;
+}
+
+/* 4. Button Gold Sheen & Card Lift */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover::after {
+  left: 140%;
+}
+
+.session-card,
+.info-card,
+.wish-card,
+.contact-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.session-card:hover,
+.info-card:hover,
+.wish-card:hover,
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(58, 54, 49, 0.09);
+  border-color: var(--gold-light);
+}
+
+/* 5. Scroll-Triggered Reveal Animations */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-panel,
+  .envelope-cover,
+  .wax-seal-ring,
+  .botanical-tl,
+  .botanical-tr,
+  [data-reveal],
+  .session-card,
+  .info-card,
+  .wish-card,
+  .contact-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .ambient-particles {
+    display: none;
+  }
+}

@@ -61,17 +61,12 @@ test('Wedding E-Card API end-to-end flow', async (t) => {
   assert.equal(qr.status, 200);
   assert.match(qr.text, /<svg/);
 
-  // 3. Submit RSVP
+  // 3. Submit RSVP (Name, Phone, Pax, Wishes)
   const createRes = await request(server, 'POST', '/api/rsvp', {
     body: {
       fullName: 'Daniel Lee',
       phone: '012-345 6789',
-      email: 'daniel@example.com',
-      attending: true,
-      session: 'session_1',
       guestsCount: 3,
-      transportMode: 'dropoff_shuttle',
-      dietaryNotes: 'Vegetarian (1 pax)',
       wishes: 'Wishing you both a lifetime of joy!',
     },
   });
@@ -84,10 +79,7 @@ test('Wedding E-Card API end-to-end flow', async (t) => {
     body: {
       fullName: 'Daniel Lee',
       phone: '+60123456789',
-      attending: true,
-      session: 'session_2',
       guestsCount: 2,
-      transportMode: 'shuttle',
     },
   });
   assert.equal(dupRes.status, 409);
@@ -107,15 +99,11 @@ test('Wedding E-Card API end-to-end flow', async (t) => {
     body: {
       fullName: 'Daniel Lee',
       phone: '012-345 6789',
-      attending: true,
-      session: 'session_2',
       guestsCount: 4,
-      transportMode: 'shuttle',
       wishes: 'Wishing you both a lifetime of joy!',
     },
   });
   assert.equal(updateRes.status, 200);
-  assert.equal(updateRes.json.rsvp.session, 'session_2');
   assert.equal(updateRes.json.rsvp.guestsCount, 4);
 
   // 6. Public wishes wall
@@ -137,8 +125,6 @@ test('Wedding E-Card API end-to-end flow', async (t) => {
   const adminList = await request(server, 'GET', '/api/admin/rsvps', { cookie });
   assert.equal(adminList.status, 200);
   assert.equal(adminList.json.stats.totalGuestsPax, 4);
-  assert.equal(adminList.json.stats.session2Pax, 4);
-  assert.equal(adminList.json.stats.shuttlePax, 4);
 
   const csvRes = await request(server, 'GET', '/api/admin/rsvps.csv', { cookie });
   assert.equal(csvRes.status, 200);

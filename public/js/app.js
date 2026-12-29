@@ -4,6 +4,122 @@
   const WEDDING_TARGET_MS = new Date('2027-02-27T18:00:00+08:00').getTime();
   const METRO_PARKING_URL = 'https://maps.app.goo.gl/QeuWdRm3vwcYEk6aA?g_st=ac';
 
+  // 0. Wax-Seal Envelope Entrance
+  const envelopeCover = document.getElementById('envelope-cover');
+  const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+
+  function dismissEnvelope(immediate = false) {
+    if (!envelopeCover) return;
+    if (immediate) {
+      envelopeCover.classList.add('is-opened');
+      envelopeCover.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    envelopeCover.classList.add('is-opening');
+    setTimeout(() => {
+      envelopeCover.classList.add('is-opened');
+      envelopeCover.setAttribute('aria-hidden', 'true');
+    }, 850);
+  }
+
+  if (envelopeCover) {
+    const hasDeepHash = window.location.hash && window.location.hash !== '#top';
+    if (hasDeepHash || sessionStorage.getItem('ak_envelope_opened') === '1') {
+      dismissEnvelope(true);
+    } else if (openEnvelopeBtn) {
+      openEnvelopeBtn.addEventListener('click', () => {
+        sessionStorage.setItem('ak_envelope_opened', '1');
+        dismissEnvelope(false);
+      });
+    }
+  }
+
+  // 0b. Ambient Floating Gold & Botanical Shimmer Particles
+  const canvas = document.getElementById('ambient-particles');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const COUNT = 26;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 2.8,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: 0.2 + Math.random() * 0.45,
+        alpha: 0.18 + Math.random() * 0.35,
+        isLeaf: i % 4 === 0,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.015,
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx + Math.sin(p.y * 0.01) * 0.15;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        if (p.y > canvas.height + 12) {
+          p.y = -12;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -12) p.x = canvas.width + 12;
+        if (p.x > canvas.width + 12) p.x = -12;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+
+        if (p.isLeaf) {
+          ctx.fillStyle = '#6d8262';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 2.1, p.r * 0.95, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#c9ae7a';
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    requestAnimationFrame(drawParticles);
+  }
+
+  // 0c. Scroll-Triggered Reveal Animations
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${Math.min(idx * 70, 280)}ms`;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    for (const el of revealEls) observer.observe(el);
+  } else {
+    for (const el of revealEls) el.classList.add('is-visible');
+  }
+
   // 1. Live Countdown
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
@@ -69,7 +185,7 @@
     });
   }
 
-  // 3. Original Cards Modal Dialog (with closedby fallback for Safari)
+  // 3. Original Cards Modal Dialog
   const cardsDialog = document.getElementById('print-cards-dialog');
   const openCardsBtn = document.getElementById('open-cards-btn');
   const footerCardsBtn = document.getElementById('footer-cards-btn');
@@ -120,11 +236,10 @@
     tabLookup.addEventListener('click', () => switchTab('lookup'));
   }
 
-  // 5. RSVP Form Logic
+  // 5. Streamlined RSVP Form Logic (Name, Phone, Pax, Wishes)
   const rsvpForm = document.getElementById('rsvp-form');
   const rsvpSuccess = document.getElementById('rsvp-success');
   const rsvpAlert = document.getElementById('rsvp-form-alert');
-  const attendingDetails = document.getElementById('attending-details');
   const editBanner = document.getElementById('rsvp-edit-banner');
   const editingCodeLabel = document.getElementById('editing-code-label');
   const cancelEditBtn = document.getElementById('cancel-edit-btn');
@@ -153,20 +268,6 @@
     });
   }
 
-  function syncAttendingVisibility() {
-    const selected = rsvpForm.querySelector('input[name="attending"]:checked')?.value === 'yes';
-    attendingDetails.hidden = !selected;
-    for (const radio of rsvpForm.querySelectorAll('input[name="session"]')) {
-      radio.required = selected;
-    }
-    guestsInput.required = selected;
-  }
-
-  for (const radio of rsvpForm.querySelectorAll('input[name="attending"]')) {
-    radio.addEventListener('change', syncAttendingVisibility);
-  }
-  syncAttendingVisibility();
-
   function setFieldError(name, message) {
     const errEl = document.getElementById(`${name}-error`);
     const inputEl = document.getElementById(name);
@@ -181,14 +282,11 @@
     setFieldError(name, '');
   }
 
-  for (const id of ['fullName', 'phone', 'email', 'guestsCount']) {
+  for (const id of ['fullName', 'phone', 'guestsCount']) {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener('input', () => clearFieldError(id));
     }
-  }
-  for (const radio of rsvpForm.querySelectorAll('input[name="session"]')) {
-    radio.addEventListener('change', () => clearFieldError('session'));
   }
 
   function enterEditMode(rsvp) {
@@ -199,26 +297,8 @@
 
     document.getElementById('fullName').value = rsvp.fullName || '';
     document.getElementById('phone').value = rsvp.phone || '';
-    document.getElementById('email').value = rsvp.email || '';
-    document.getElementById('dietaryNotes').value = rsvp.dietaryNotes || '';
     document.getElementById('wishes').value = rsvp.wishes || '';
-
-    const attVal = rsvp.attending ? 'yes' : 'no';
-    const attRadio = rsvpForm.querySelector(`input[name="attending"][value="${attVal}"]`);
-    if (attRadio) attRadio.checked = true;
-    syncAttendingVisibility();
-
-    if (rsvp.session) {
-      const sesRadio = rsvpForm.querySelector(`input[name="session"][value="${rsvp.session}"]`);
-      if (sesRadio) sesRadio.checked = true;
-    }
-    if (rsvp.guestsCount) {
-      setGuestsValue(rsvp.guestsCount);
-    }
-    if (rsvp.transportMode) {
-      const trRadio = rsvpForm.querySelector(`input[name="transportMode"][value="${rsvp.transportMode}"]`);
-      if (trRadio) trRadio.checked = true;
-    }
+    setGuestsValue(rsvp.guestsCount || 1);
 
     submitBtn.textContent = 'Save Updated RSVP';
     rsvpSuccess.hidden = true;
@@ -234,7 +314,6 @@
     submitBtn.textContent = 'Confirm RSVP';
     rsvpForm.reset();
     setGuestsValue(1);
-    syncAttendingVisibility();
   }
 
   if (cancelEditBtn) {
@@ -248,12 +327,7 @@
 
     const fullName = document.getElementById('fullName').value.trim();
     const phone = document.getElementById('phone').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const attending = rsvpForm.querySelector('input[name="attending"]:checked')?.value === 'yes';
-    const session = rsvpForm.querySelector('input[name="session"]:checked')?.value || null;
     const guestsCount = Number.parseInt(guestsInput.value, 10);
-    const transportMode = rsvpForm.querySelector('input[name="transportMode"]:checked')?.value || null;
-    const dietaryNotes = document.getElementById('dietaryNotes').value.trim();
     const wishes = document.getElementById('wishes').value.trim();
 
     let firstInvalid = null;
@@ -265,19 +339,9 @@
       setFieldError('phone', 'Please enter a valid phone or WhatsApp number.');
       firstInvalid = firstInvalid || document.getElementById('phone');
     }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFieldError('email', 'Please enter a valid email address.');
-      firstInvalid = firstInvalid || document.getElementById('email');
-    }
-    if (attending) {
-      if (!session) {
-        setFieldError('session', 'Please select either Session 1 or Session 2.');
-        firstInvalid = firstInvalid || rsvpForm.querySelector('input[name="session"]');
-      }
-      if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 10) {
-        setFieldError('guestsCount', 'Please enter between 1 and 10 guests.');
-        firstInvalid = firstInvalid || guestsInput;
-      }
+    if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 10) {
+      setFieldError('guestsCount', 'Please enter between 1 and 10 guests.');
+      firstInvalid = firstInvalid || guestsInput;
     }
 
     if (firstInvalid) {
@@ -294,12 +358,7 @@
       const payload = {
         fullName,
         phone,
-        email,
-        attending,
-        session,
-        guestsCount: attending ? guestsCount : 0,
-        transportMode: attending ? transportMode : null,
-        dietaryNotes,
+        guestsCount,
         wishes,
         verifyPhone: editingVerifyPhone || phone,
       };
@@ -341,9 +400,8 @@
 
       lastSubmittedRsvp = data.rsvp;
       document.getElementById('success-name').textContent = data.rsvp.fullName;
-      document.getElementById('success-message').textContent = data.rsvp.attending
-        ? `We look forward to celebrating with you (${data.rsvp.guestsCount} guest${data.rsvp.guestsCount > 1 ? 's' : ''})!`
-        : 'Thank you for letting us know. You will be missed!';
+      document.getElementById('success-message').textContent =
+        `We look forward to celebrating with you (${data.rsvp.guestsCount} guest${data.rsvp.guestsCount > 1 ? 's' : ''})!`;
       document.getElementById('success-code').textContent = data.rsvp.confirmationCode;
 
       rsvpForm.hidden = true;

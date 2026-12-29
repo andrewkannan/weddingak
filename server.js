@@ -115,12 +115,7 @@ export function createApp({
     const errors = {};
     const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
-    const email = typeof body.email === 'string' ? body.email.trim() : '';
-    const attending = body.attending === true || body.attending === 'true' || body.attending === 'yes';
-    const session = typeof body.session === 'string' ? body.session : null;
     const guestsCount = Number.parseInt(body.guestsCount, 10);
-    const transportMode = typeof body.transportMode === 'string' ? body.transportMode : null;
-    const dietaryNotes = typeof body.dietaryNotes === 'string' ? body.dietaryNotes.trim() : '';
     const wishes = typeof body.wishes === 'string' ? body.wishes.trim() : '';
 
     if (fullName.length < 2 || fullName.length > 100) {
@@ -129,22 +124,8 @@ export function createApp({
     if (normalizePhone(phone).length < 8 || phone.length > 25) {
       errors.phone = 'Please enter a valid phone or WhatsApp number.';
     }
-    if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120)) {
-      errors.email = 'Please enter a valid email address.';
-    }
-    if (attending) {
-      if (session !== 'session_1' && session !== 'session_2') {
-        errors.session = 'Please choose your preferred RSVP session.';
-      }
-      if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 10) {
-        errors.guestsCount = 'Please select between 1 and 10 guests.';
-      }
-      if (!['shuttle', 'dropoff_shuttle', 'ehailing'].includes(transportMode)) {
-        errors.transportMode = 'Please let us know how you plan to arrive.';
-      }
-    }
-    if (dietaryNotes.length > 250) {
-      errors.dietaryNotes = 'Dietary notes must be 250 characters or fewer.';
+    if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 10) {
+      errors.guestsCount = 'Please select between 1 and 10 guests.';
     }
     if (wishes.length > 500) {
       errors.wishes = 'Wishes must be 500 characters or fewer.';
@@ -159,12 +140,12 @@ export function createApp({
       data: {
         fullName,
         phone,
-        email,
-        attending,
-        session: attending ? session : null,
-        guestsCount: attending ? guestsCount : 0,
-        transportMode: attending ? transportMode : null,
-        dietaryNotes,
+        email: '',
+        attending: true,
+        session: null,
+        guestsCount,
+        transportMode: null,
+        dietaryNotes: '',
         wishes,
       },
     };
@@ -335,12 +316,7 @@ export function createApp({
       'Confirmation Code',
       'Full Name',
       'Phone',
-      'Email',
-      'Attending',
-      'Session',
-      'Guests Count',
-      'Transport Mode',
-      'Dietary Notes',
+      'Pax',
       'Wishes',
       'Updated At',
     ];
@@ -351,12 +327,7 @@ export function createApp({
           r.confirmationCode,
           r.fullName,
           r.phone,
-          r.email,
-          r.attending ? 'Yes' : 'No',
-          r.session === 'session_1' ? 'Session 1 (5:00 PM - 7:00 PM)' : r.session === 'session_2' ? 'Session 2 (7:30 PM - 10:30 PM)' : '',
           r.guestsCount,
-          r.transportMode || '',
-          r.dietaryNotes,
           r.wishes,
           r.updatedAt,
         ]

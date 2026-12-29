@@ -17,6 +17,25 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to invitation</a>
 
+  <!-- Luxury Wax-Seal Envelope Entrance -->
+  <div id="envelope-cover" class="envelope-cover" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-panel envelope-top"></div>
+    <div class="envelope-panel envelope-bottom"></div>
+    <div class="envelope-center">
+      <p class="envelope-eyebrow">Wedding Invitation</p>
+      <h2 id="envelope-title" class="envelope-names">Andrew &amp; Kenisha</h2>
+      <p class="envelope-date">27 February 2027 · Johor Bahru</p>
+      <button type="button" id="open-envelope-btn" class="wax-seal-btn" aria-label="Open Wedding Invitation">
+        <span class="wax-seal-ring"></span>
+        <span class="wax-seal-monogram">A &amp; K</span>
+        <span class="wax-seal-cta">Tap to Open</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Botanical & Gold Shimmer -->
+  <canvas id="ambient-particles" class="ambient-particles" aria-hidden="true"></canvas>
+
   <header class="site-header" aria-label="Primary navigation">
     <div class="header-inner">
       <a href="#top" class="brand-monogram" aria-label="Andrew and Kenisha Home">A &amp; K</a>
@@ -148,13 +167,13 @@
         </div>
 
         <div class="sessions-grid">
-          <article class="session-card">
+          <article class="session-card" data-reveal>
             <div class="session-badge">Session 1 · RSVP 1</div>
             <h3 class="session-time">5:00 PM – 7:00 PM</h3>
             <p class="session-desc">Early arrival, garden mingling &amp; first reception seating. Complimentary shuttle runs continuously from Metro Parking during this window.</p>
           </article>
 
-          <article class="session-card">
+          <article class="session-card" data-reveal>
             <div class="session-badge">Session 2 · RSVP 2</div>
             <h3 class="session-time">7:30 PM – 10:30 PM</h3>
             <p class="session-desc">Evening celebration, dinner reception &amp; toasts. Complimentary shuttle runs continuously from Metro Parking during this window.</p>
@@ -189,7 +208,7 @@
 
         <div class="logistics-grid">
           <!-- Card 1: Venue Directions -->
-          <article class="info-card">
+          <article class="info-card" data-reveal>
             <div class="card-step">Step 1 · Drop-Off &amp; Venue</div>
             <h3 class="card-title">De Romance</h3>
             <p class="card-text">31A Lorong 2C, Johor Bahru, Johor Darul Ta'zim</p>
@@ -215,7 +234,7 @@
           </article>
 
           <!-- Card 2: Designated Parking -->
-          <article class="info-card">
+          <article class="info-card" data-reveal>
             <div class="card-step">Step 2 · Designated Parking</div>
             <h3 class="card-title">Metro Parking</h3>
             <p class="card-text">Please park at the designated Metro Parking area.</p>
@@ -240,7 +259,7 @@
           </article>
 
           <!-- Card 3: Complimentary Shuttle -->
-          <article class="info-card info-card-wide">
+          <article class="info-card info-card-wide" data-reveal>
             <div class="card-step">Step 3 · Complimentary Shuttle Service</div>
             <div class="shuttle-layout">
               <div>
@@ -342,119 +361,28 @@
                   placeholder="e.g., 012-345 6789"
                   aria-describedby="phone-help phone-error"
                 >
-                <span class="field-hint" id="phone-help">Used to coordinate shuttle updates or edit your RSVP.</span>
+                <span class="field-hint" id="phone-help">Used to coordinate updates or edit your RSVP.</span>
                 <span class="field-error" id="phone-error" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
-                <label for="email">Email <span class="opt">(optional)</span></label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  autocomplete="email"
-                  autocorrect="off"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  placeholder="you@example.com"
-                  aria-describedby="email-error"
-                >
-                <span class="field-error" id="email-error" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <fieldset class="form-group">
-              <legend>Will you be attending? <span class="req" aria-hidden="true">*</span></legend>
-              <div class="radio-cards">
-                <label class="radio-card">
-                  <input type="radio" name="attending" value="yes" checked>
-                  <span class="radio-card-body">
-                    <strong>Joyfully Accepts</strong>
-                    <span>We will be there to celebrate!</span>
-                  </span>
-                </label>
-                <label class="radio-card">
-                  <input type="radio" name="attending" value="no">
-                  <span class="radio-card-body">
-                    <strong>Regretfully Declines</strong>
-                    <span>Sending our love from afar</span>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div id="attending-details">
-              <fieldset class="form-group">
-                <legend>Preferred RSVP &amp; Shuttle Session <span class="req" aria-hidden="true">*</span></legend>
-                <div class="radio-cards">
-                  <label class="radio-card">
-                    <input type="radio" name="session" value="session_1" required>
-                    <span class="radio-card-body">
-                      <strong>First Session (RSVP 1)</strong>
-                      <span>5:00 PM – 7:00 PM</span>
-                    </span>
-                  </label>
-                  <label class="radio-card">
-                    <input type="radio" name="session" value="session_2" required>
-                    <span class="radio-card-body">
-                      <strong>Second Session (RSVP 2)</strong>
-                      <span>7:30 PM – 10:30 PM</span>
-                    </span>
-                  </label>
-                </div>
-                <span class="field-error" id="session-error" aria-live="polite"></span>
-              </fieldset>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="guestsCount">Number of Guests (including you) <span class="req" aria-hidden="true">*</span></label>
-                  <div class="stepper">
-                    <button type="button" class="stepper-btn" id="pax-minus" aria-label="Decrease guests">−</button>
-                    <input
-                      type="text"
-                      id="guestsCount"
-                      name="guestsCount"
-                      inputmode="numeric"
-                      pattern="[0-9]+"
-                      value="1"
-                      required
-                      aria-describedby="guestsCount-error"
-                    >
-                    <button type="button" class="stepper-btn" id="pax-plus" aria-label="Increase guests">+</button>
-                  </div>
-                  <span class="field-error" id="guestsCount-error" aria-live="polite"></span>
-                </div>
-
-                <div class="form-group">
-                  <label for="dietaryNotes">Dietary Notes / Allergies <span class="opt">(optional)</span></label>
+                <label for="guestsCount">Number of Guests (Pax) <span class="req" aria-hidden="true">*</span></label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="pax-minus" aria-label="Decrease guests">−</button>
                   <input
                     type="text"
-                    id="dietaryNotes"
-                    name="dietaryNotes"
-                    maxlength="250"
-                    placeholder="e.g., Vegetarian, No beef, Nut allergy"
+                    id="guestsCount"
+                    name="guestsCount"
+                    inputmode="numeric"
+                    pattern="[0-9]+"
+                    value="1"
+                    required
+                    aria-describedby="guestsCount-error"
                   >
+                  <button type="button" class="stepper-btn" id="pax-plus" aria-label="Increase guests">+</button>
                 </div>
+                <span class="field-error" id="guestsCount-error" aria-live="polite"></span>
               </div>
-
-              <fieldset class="form-group">
-                <legend>How do you plan to arrive? <span class="req" aria-hidden="true">*</span></legend>
-                <div class="radio-stack">
-                  <label class="radio-row">
-                    <input type="radio" name="transportMode" value="dropoff_shuttle" checked>
-                    <span>Drop family at venue first, then park at Metro Parking &amp; take shuttle</span>
-                  </label>
-                  <label class="radio-row">
-                    <input type="radio" name="transportMode" value="shuttle">
-                    <span>Park directly at Metro Parking &amp; take the Vellfire shuttle</span>
-                  </label>
-                  <label class="radio-row">
-                    <input type="radio" name="transportMode" value="ehailing">
-                    <span>E-hailing (Grab) / Being dropped off (no parking needed)</span>
-                  </label>
-                </div>
-                <span class="field-error" id="transportMode-error" aria-live="polite"></span>
-              </fieldset>
             </div>
 
             <div class="form-group">
