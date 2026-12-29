@@ -876,7 +876,7 @@
     spacing('8px');
     c.fillStyle = '#5F7355';
     c.font = '500 24px "Jost", sans-serif';
-    c.fillText('WEDDING GUEST PASS', W / 2, 880);
+    c.fillText('RSVP CONFIRMATION', W / 2, 880);
     spacing('0px');
 
     c.fillStyle = '#2E2A25';
@@ -909,7 +909,7 @@
     spacing('6px');
     c.fillStyle = '#5F7355';
     c.font = '500 26px "Jost", sans-serif';
-    c.fillText(`ADMIT ${rsvp.guestsCount} ${rsvp.guestsCount > 1 ? 'GUESTS' : 'GUEST'}`, W / 2, 1325);
+    c.fillText(`${rsvp.guestsCount} ${rsvp.guestsCount > 1 ? 'GUESTS' : 'GUEST'}`, W / 2, 1325);
     c.fillStyle = '#8C8377';
     c.font = '500 22px "Jost", sans-serif';
     c.fillText(`CONFIRMATION  ${rsvp.confirmationCode}`, W / 2, 1385);
@@ -929,13 +929,13 @@
     const btn = e.currentTarget;
     const note = $('#save-pass-note');
     btn.disabled = true;
-    note.textContent = 'Preparing your guest pass…';
+    note.textContent = 'Preparing your RSVP card…';
     try {
       const blob = await buildPassImage(lastRsvp);
-      const fileName = `Andrew-Kenisha-Guest-Pass-${lastRsvp.confirmationCode}.png`;
+      const fileName = `Andrew-Kenisha-RSVP-${lastRsvp.confirmationCode}.png`;
       const file = new File([blob], fileName, { type: 'image/png' });
       if (!finePointer && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'My Wedding Guest Pass' });
+        await navigator.share({ files: [file], title: 'My Wedding RSVP' });
         note.textContent = '';
       } else {
         const url = URL.createObjectURL(blob);
@@ -946,10 +946,10 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
-        note.textContent = 'Guest pass saved.';
+        note.textContent = 'RSVP card saved.';
       }
     } catch (err) {
-      note.textContent = err && err.name === 'AbortError' ? '' : 'Sorry, the pass could not be saved. Please take a screenshot instead.';
+      note.textContent = err && err.name === 'AbortError' ? '' : 'Sorry, the card could not be saved. Please take a screenshot instead.';
     } finally {
       btn.disabled = false;
     }
