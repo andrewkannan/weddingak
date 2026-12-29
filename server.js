@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,8 @@ export function createApp({
           fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
           imgSrc: ["'self'", 'data:', 'blob:'],
           connectSrc: ["'self'"],
+          frameSrc: ["'none'"],
+          mediaSrc: ["'self'", 'blob:'],
         },
       },
     })
@@ -358,14 +361,50 @@ export function createApp({
   });
 
   // Static files & clean routes
-  app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
+  const indexTemplate = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+  const escapeHtml = (value) =>
+    String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  function renderIndex(req, res) {
+    const host = req.get('host') || 'localhost';
+    const origin = `${req.protocol}://${host}`;
+    const rawTo = typeof req.query.to === 'string' ? req.query.to.replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    const title = rawTo
+      ? `${rawTo}, you're invited to Andrew & Kenisha's Wedding`
+      : "You're invited to Andrew & Kenisha's Wedding";
+    const html = indexTemplate
+      .replaceAll('%%ORIGIN%%', escapeHtml(origin))
+      .replaceAll('%%OG_TITLE%%', escapeHtml(title));
+    res.set('Cache-Control', 'no-cache');
+    res.type('html').send(html);
+  }
+
+  app.get('/', renderIndex);
+  app.get('/index.html', (_req, res) => res.redirect(301, '/'));
+
+  app.use(
+    express.static(path.join(__dirname, 'public'), {
+      index: false,
+      setHeaders(res, filePath) {
+        // Code revalidates on every load (cheap ETag check) so redeploys show up instantly;
+        // images/fonts are cached for a week.
+        if (/\.(?:html|js|css)$/i.test(filePath)) {
+          res.setHeader('Cache-Control', 'no-cache');
+        } else {
+          res.setHeader('Cache-Control', 'public, max-age=604800');
+        }
+      },
+    })
+  );
 
   app.get('/admin', (_req, res) => {
+    res.set('Cache-Control', 'no-cache');
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
-  });
-
-  app.get('/', (_req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
   });
 
   return { app, store };

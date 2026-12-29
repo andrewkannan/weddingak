@@ -2,559 +2,567 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andrew Kannan &amp; Kenisha Mary Asudasan — Wedding Invitation</title>
-  <meta name="description" content="Together with their families, Andrew Kannan &amp; Kenisha Mary Asudasan invite you to celebrate their wedding on Saturday, 27 February 2027 at De Romance, Johor Bahru.">
-  <meta property="og:title" content="Andrew Kannan &amp; Kenisha Mary Asudasan — Wedding E-Card">
-  <meta property="og:description" content="Saturday, 27 February 2027 at 6:00 PM · De Romance, Johor Bahru. RSVP, Directions, Parking &amp; Shuttle details inside.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andrew &amp; Kenisha Â· 27.02.2027 Â· Wedding Invitation</title>
+  <meta name="description" content="Together with their families, Andrew Kannan &amp; Kenisha Mary Asudasan invite you to celebrate their wedding on Saturday, 27 February 2027 at 6:00 PM, De Romance, Johor Bahru.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#FAF7F2">
+  <meta property="og:title" content="%%OG_TITLE%%">
+  <meta property="og:description" content="Saturday, 27 February 2027 Â· 6:00 PM Â· De Romance, Johor Bahru. Open your invitation, RSVP and get directions.">
+  <meta property="og:image" content="%%ORIGIN%%/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="%%ORIGIN%%/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FBF8F2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235F7355'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23F4EEDC' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="/assets/hero-art.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/ecard.css?v=5">
+  <script src="/js/boot.js?v=5"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to invitation</a>
+  <a class="skip-link" href="#main">Skip to invitation</a>
 
-  <!-- Luxury Wax-Seal Envelope Entrance -->
-  <div id="envelope-cover" class="envelope-cover" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
-    <div class="envelope-panel envelope-top"></div>
-    <div class="envelope-panel envelope-bottom"></div>
-    <div class="envelope-center">
-      <p class="envelope-eyebrow">Wedding Invitation</p>
-      <h2 id="envelope-title" class="envelope-names">Andrew &amp; Kenisha</h2>
-      <p class="envelope-date">27 February 2027 · Johor Bahru</p>
-      <button type="button" id="open-envelope-btn" class="wax-seal-btn" aria-label="Open Wedding Invitation">
-        <span class="wax-seal-ring"></span>
-        <span class="wax-seal-monogram">A &amp; K</span>
-        <span class="wax-seal-cta">Tap to Open</span>
-      </button>
+  <!-- ============ ENVELOPE INTRO ============ -->
+  <div class="intro" id="intro">
+    <img src="/assets/leaf.png" class="intro-leaf intro-leaf--tl" alt="" aria-hidden="true">
+    <img src="/assets/leaf.png" class="intro-leaf intro-leaf--br" alt="" aria-hidden="true">
+    <div class="intro-stage">
+      <p class="intro-kicker">You are cordially invited</p>
+      <p class="intro-dear" id="intro-dear" hidden></p>
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-letter" aria-hidden="true">
+          <span class="env-letter-kicker">The Wedding of</span>
+          <span class="env-letter-names">Andrew <em>&amp;</em> Kenisha</span>
+          <span class="env-letter-date">27 Â· 02 Â· 2027</span>
+        </div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <button type="button" class="seal" id="seal-btn" aria-label="Open the wedding invitation">
+          <span class="seal-wax"><span class="seal-mono">A&amp;K</span></span>
+        </button>
+      </div>
+      <p class="intro-hint"><span class="hint-dot" aria-hidden="true"></span>Tap the seal to open</p>
+      <p class="intro-sound">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Best experienced with sound on
+      </p>
     </div>
+    <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
   </div>
 
-  <!-- Ambient Floating Botanical & Gold Shimmer -->
-  <canvas id="ambient-particles" class="ambient-particles" aria-hidden="true"></canvas>
+  <!-- ============ FIXED UI ============ -->
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
 
-  <header class="site-header" aria-label="Primary navigation">
-    <div class="header-inner">
-      <a href="#top" class="brand-monogram" aria-label="Andrew and Kenisha Home">A &amp; K</a>
-      <nav class="desktop-nav" aria-label="Sections">
-        <a href="#schedule">Schedule</a>
-        <a href="#directions">Parking &amp; Shuttle</a>
-        <a href="#rsvp">RSVP</a>
-        <a href="#wishes">Wishes</a>
-        <a href="#contacts">Contacts</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="monogram" aria-label="Back to top">A <span>&amp;</span> K</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#date" data-nav="date">The Date</a>
+        <a href="#venue" data-nav="venue">Venue</a>
+        <a href="#schedule" data-nav="schedule">Schedule</a>
+        <a href="#journey" data-nav="journey">Getting There</a>
+        <a href="#wishes" data-nav="wishes">Wishes</a>
+        <a href="#help" data-nav="help">Contact</a>
       </nav>
-      <div class="header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="open-cards-btn">Print Card</button>
-        <a href="#rsvp" class="btn btn-primary btn-sm">RSVP</a>
-      </div>
+      <a href="#rsvp" class="btn btn-primary btn-sm">RSVP</a>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero / Digital Wedding Card -->
-    <section id="top" class="hero-section">
-      <div class="invitation-frame">
-        <!-- Decorative botanical corners -->
-        <svg class="botanical botanical-tl" viewBox="0 0 120 120" aria-hidden="true">
-          <path d="M12 108 C22 72, 52 38, 102 18" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M32 76 C18 68, 16 52, 26 44 C36 52, 38 66, 32 76 Z" fill="currentColor" opacity="0.28"/>
-          <path d="M52 56 C40 44, 42 28, 54 24 C62 34, 60 48, 52 56 Z" fill="currentColor" opacity="0.34"/>
-          <path d="M74 38 C68 24, 74 12, 86 12 C90 22, 84 34, 74 38 Z" fill="currentColor" opacity="0.25"/>
-          <path d="M46 68 C62 66, 74 74, 76 84 C62 86, 50 78, 46 68 Z" fill="currentColor" opacity="0.22"/>
-          <path d="M68 48 C84 48, 96 56, 98 66 C84 68, 72 60, 68 48 Z" fill="currentColor" opacity="0.28"/>
-        </svg>
-        <svg class="botanical botanical-tr" viewBox="0 0 120 120" aria-hidden="true">
-          <path d="M12 108 C22 72, 52 38, 102 18" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M32 76 C18 68, 16 52, 26 44 C36 52, 38 66, 32 76 Z" fill="currentColor" opacity="0.28"/>
-          <path d="M52 56 C40 44, 42 28, 54 24 C62 34, 60 48, 52 56 Z" fill="currentColor" opacity="0.34"/>
-          <path d="M74 38 C68 24, 74 12, 86 12 C90 22, 84 34, 74 38 Z" fill="currentColor" opacity="0.25"/>
-          <path d="M46 68 C62 66, 74 74, 76 84 C62 86, 50 78, 46 68 Z" fill="currentColor" opacity="0.22"/>
-          <path d="M68 48 C84 48, 96 56, 98 66 C84 68, 72 60, 68 48 Z" fill="currentColor" opacity="0.28"/>
-        </svg>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" tabindex="-1" aria-label="Wedding invitation">
+      <div class="hero-doves" aria-hidden="true">
+        <svg class="dove" style="--y:14%;--dur:26s;--delay:0s;--sc:1" viewBox="0 0 64 40"><path class="dove-wing dove-wing--back" d="M30 20c-2-7 1-14 8-18-1 6 0 12 2 17Z"/><path class="dove-body" d="M6 24c6-4 14-5 22-4 6 1 10 0 16-3 4-2 8-3 12-2-3 1-5 3-6 5 3 0 6 1 8 3-4 0-7 1-10 3-6 4-14 6-24 5C15 30 9 28 6 24Z"/><path class="dove-wing" d="M26 21C22 12 24 4 30 0c1 8 4 14 10 19Z"/></svg>
+        <svg class="dove" style="--y:24%;--dur:32s;--delay:-12s;--sc:.7" viewBox="0 0 64 40"><path class="dove-wing dove-wing--back" d="M30 20c-2-7 1-14 8-18-1 6 0 12 2 17Z"/><path class="dove-body" d="M6 24c6-4 14-5 22-4 6 1 10 0 16-3 4-2 8-3 12-2-3 1-5 3-6 5 3 0 6 1 8 3-4 0-7 1-10 3-6 4-14 6-24 5C15 30 9 28 6 24Z"/><path class="dove-wing" d="M26 21C22 12 24 4 30 0c1 8 4 14 10 19Z"/></svg>
+        <svg class="dove" style="--y:8%;--dur:38s;--delay:-24s;--sc:.55" viewBox="0 0 64 40"><path class="dove-wing dove-wing--back" d="M30 20c-2-7 1-14 8-18-1 6 0 12 2 17Z"/><path class="dove-body" d="M6 24c6-4 14-5 22-4 6 1 10 0 16-3 4-2 8-3 12-2-3 1-5 3-6 5 3 0 6 1 8 3-4 0-7 1-10 3-6 4-14 6-24 5C15 30 9 28 6 24Z"/><path class="dove-wing" d="M26 21C22 12 24 4 30 0c1 8 4 14 10 19Z"/></svg>
+      </div>
 
-        <div class="hero-artwork-wrap">
-          <img
-            src="/assets/card-front.png"
-            alt="Watercolor illustration of Andrew and Kenisha walking toward a sunlit garden archway"
-            class="hero-artwork"
-            width="900"
-            height="620"
-            fetchpriority="high"
-          >
-          <div class="hero-artwork-fade" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="arch" id="hero-arch">
+          <img src="/assets/leaf.png" class="arch-leaf arch-leaf--tl" alt="" aria-hidden="true">
+          <div class="arch-frame">
+            <img src="/assets/hero-art.jpg" class="arch-img" data-parallax="0.12" width="1172" height="900" alt="Watercolor painting of Andrew and Kenisha walking hand in hand toward a white garden archway as doves fly overhead" fetchpriority="high">
+          </div>
+          <img src="/assets/leaf.png" class="arch-leaf arch-leaf--br" alt="" aria-hidden="true">
         </div>
 
         <div class="hero-copy">
-          <p class="eyebrow-italic">Together with their families</p>
-          <h1 class="couple-names">
-            <span>Andrew Kannan</span>
-            <span class="ampersand" aria-hidden="true">&amp;</span>
-            <span>Kenisha Mary Asudasan</span>
+          <p class="hero-kicker reveal-up" style="--d:.2s">Together with their families</p>
+          <h1 class="hero-names">
+            <span class="ink" style="--d:.5s">Andrew Kannan</span>
+            <span class="hero-amp reveal-up" style="--d:1.5s" aria-hidden="true">&amp;</span>
+            <span class="sr-only">and</span>
+            <span class="ink" style="--d:1.7s">Kenisha Mary Asudasan</span>
           </h1>
-          <p class="invite-subtitle">invite you to celebrate their wedding</p>
+          <p class="hero-sub reveal-up" style="--d:2.7s">invite you to celebrate their wedding</p>
+          <p class="hero-date reveal-up" style="--d:3s">
+            <span>Saturday</span><i aria-hidden="true"></i><span>27 February 2027</span><i aria-hidden="true"></i><span>6:00 PM</span>
+          </p>
+          <p class="hero-venue reveal-up" style="--d:3.2s">De Romance Â· Johor Bahru</p>
+        </div>
+      </div>
 
-          <div class="event-date-banner">
-            <span class="date-text">Saturday, 27 February 2027</span>
-            <span class="divider-dot" aria-hidden="true">|</span>
-            <span class="time-text">6:00 PM</span>
+      <a href="#invitation" class="scroll-cue" aria-label="Scroll to continue">
+        <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
+        <span class="scroll-cue-label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ INVITATION MESSAGE ============ -->
+    <section class="section invite" id="invitation">
+      <img src="/assets/leaf.png" class="deco-leaf deco-leaf--left" alt="" aria-hidden="true">
+      <img src="/assets/leaf.png" class="deco-leaf deco-leaf--right" alt="" aria-hidden="true">
+      <div class="container invite-inner">
+        <p class="eyebrow" data-reveal>With Joyful Hearts</p>
+        <p class="invite-dear" id="invite-dear" hidden data-reveal></p>
+        <p class="invite-text" data-words>Two hearts, one promise, and a lifetime of grace. We would be truly honoured to have you beside us as we say â€œI doâ€ â€” your presence is our greatest blessing.</p>
+        <div class="ornament" aria-hidden="true" data-reveal="zoom"><span></span><svg viewBox="0 0 40 20"><path d="M20 3c3 4 9 5 14 3-4 4-9 5-14 11C15 11 10 10 6 6c5 2 11 1 14-3Z"/></svg><span></span></div>
+        <blockquote class="verse" data-reveal>
+          <p>â€œTherefore what God has joined together, let no one separate.â€</p>
+          <cite>Mark 10:9</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ SAVE THE DATE (DUSK) ============ -->
+    <section class="section dusk" id="date">
+      <div class="dusk-media" aria-hidden="true">
+        <img src="/assets/evening.jpg" class="dusk-img" data-parallax="0.18" alt="" loading="lazy" width="1344" height="756">
+      </div>
+      <div class="twinkles" id="twinkles" aria-hidden="true"></div>
+      <div class="container dusk-inner">
+        <p class="eyebrow eyebrow--light" data-reveal>Save the Date</p>
+        <h2 class="display display--light" data-reveal>An Evening to <em>Remember</em></h2>
+
+        <div class="cal" data-reveal="zoom" aria-label="Saturday, 27 February 2027">
+          <p class="cal-month">February 2027</p>
+          <div class="cal-week" aria-hidden="true">
+            <span class="cal-day"><small>Sun</small><b>21</b></span>
+            <span class="cal-day"><small>Mon</small><b>22</b></span>
+            <span class="cal-day"><small>Tue</small><b>23</b></span>
+            <span class="cal-day"><small>Wed</small><b>24</b></span>
+            <span class="cal-day"><small>Thu</small><b>25</b></span>
+            <span class="cal-day"><small>Fri</small><b>26</b></span>
+            <span class="cal-day is-target"><small>Sat</small><b>27<svg class="cal-ring" viewBox="0 0 100 70"><path pathLength="1" d="M52 8C82 6 97 24 93 40c-5 19-52 26-75 14C2 46 3 22 30 12c14-5 34-6 50 0"/></svg><span class="cal-heart">â™¥</span></b></span>
           </div>
+          <p class="cal-time">Saturday Â· Celebration begins at 6:00 PM</p>
+        </div>
 
-          <div class="gold-divider" aria-hidden="true">
-            <span class="line"></span>
-            <span class="diamond"></span>
-            <span class="line"></span>
-          </div>
+        <div class="countdown" id="countdown" role="timer" aria-label="Countdown to the wedding">
+          <div class="cd-unit" data-reveal style="--rd:.05s"><span class="cd-val" data-cd="days">000</span><span class="cd-label">Days</span></div>
+          <div class="cd-unit" data-reveal style="--rd:.15s"><span class="cd-val" data-cd="hours">00</span><span class="cd-label">Hours</span></div>
+          <div class="cd-unit" data-reveal style="--rd:.25s"><span class="cd-val" data-cd="mins">00</span><span class="cd-label">Minutes</span></div>
+          <div class="cd-unit" data-reveal style="--rd:.35s"><span class="cd-val" data-cd="secs">00</span><span class="cd-label">Seconds</span></div>
+        </div>
+        <p class="cd-done" id="cd-done" hidden></p>
 
-          <div class="venue-summary">
-            <h2 class="venue-name">De Romance</h2>
-            <p class="venue-address">31A Lorong 2C, Johor Bahru, Johor Darul Ta'zim</p>
-          </div>
+        <div class="btn-row btn-row--center" data-reveal>
+          <a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding%20of%20Andrew%20Kannan%20%26%20Kenisha%20Mary%20Asudasan&amp;dates=20270227T100000Z%2F20270227T143000Z&amp;location=De%20Romance%2C%2031A%20Lorong%202C%2C%20Johor%20Bahru%2C%20Johor&amp;details=Park%20at%20Metro%20Parking%20(Touch%20%27n%20Go)%20and%20take%20our%20complimentary%20shuttle%3A%20white%20Toyota%20Vellfire%20PS395.%20Session%201%3A%205%3A00-7%3A00%20PM%2C%20Session%202%3A%207%3A30-10%3A30%20PM.">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Google Calendar
+          </a>
+          <a class="btn btn-ghost-light" href="/api/calendar.ics" download>Apple / Outlook</a>
+        </div>
+      </div>
+    </section>
 
-          <!-- Live Countdown -->
-          <div class="countdown-grid" role="timer" aria-label="Countdown to the wedding">
-            <div class="countdown-cell">
-              <span class="countdown-num" id="cd-days">--</span>
-              <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-cell">
-              <span class="countdown-num" id="cd-hours">--</span>
-              <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-cell">
-              <span class="countdown-num" id="cd-mins">--</span>
-              <span class="countdown-label">Mins</span>
-            </div>
-            <div class="countdown-cell">
-              <span class="countdown-num" id="cd-secs">--</span>
-              <span class="countdown-label">Secs</span>
-            </div>
-          </div>
-
-          <div class="hero-cta-group">
-            <a href="#rsvp" class="btn btn-primary btn-lg">RSVP Your Attendance</a>
-            <a href="#directions" class="btn btn-outline btn-lg">Parking &amp; Shuttle</a>
-          </div>
-
-          <div class="hero-utility-links">
-            <a href="/api/calendar.ics" class="utility-link" download>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              Add to Calendar (.ics)
+    <!-- ============ VENUE ============ -->
+    <section class="section venue" id="venue">
+      <div class="container venue-grid">
+        <div class="venue-copy">
+          <p class="eyebrow eyebrow--left" data-reveal>The Venue</p>
+          <h2 class="display" data-reveal>De <em>Romance</em></h2>
+          <p class="venue-addr" data-reveal>31A Lorong 2C, Johor Bahru,<br>Johor Darul Ta'zim</p>
+          <p class="venue-note" data-reveal>An intimate garden setting for an unforgettable evening. Parking at the venue is limited â€” please see <a href="#journey">Getting There</a> for our parking &amp; shuttle arrangements.</p>
+          <div class="btn-row" data-reveal>
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=De+Romance+31A+Lorong+2C+Johor+Bahru+Johor">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Google Maps
             </a>
-            <button type="button" class="utility-link" id="share-btn">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-              Share Invitation
-            </button>
+            <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?q=De%20Romance%2031A%20Lorong%202C%20Johor%20Bahru&amp;navigate=yes">Waze</a>
           </div>
-          <p class="sr-only" id="share-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="venue-map" data-reveal="right">
+          <a class="map-frame" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=De+Romance+31A+Lorong+2C+Johor+Bahru+Johor" aria-label="Open De Romance in Google Maps">
+            <img src="/assets/evening.jpg" alt="Watercolor of an arched garden courtyard aglow with string lights at dusk" loading="lazy" width="1344" height="756">
+            <span class="map-frame-cta">Open in Maps â†—</span>
+          </a>
+          <div class="map-tag"><span class="map-tag-dot" aria-hidden="true"></span>De Romance</div>
         </div>
       </div>
     </section>
 
-    <!-- An Intimate Celebration & Sessions -->
-    <section id="schedule" class="section">
+    <!-- ============ SCHEDULE ============ -->
+    <section class="section schedule" id="schedule">
       <div class="container">
-        <div class="section-header">
-          <p class="script-heading">An Intimate Celebration</p>
-          <p class="section-lead">Your presence is our greatest blessing.</p>
-          <div class="gold-divider" aria-hidden="true">
-            <span class="line"></span>
-            <span class="diamond"></span>
-            <span class="line"></span>
-          </div>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>The Evening</p>
+          <h2 class="display" data-reveal>Order of the <em>Night</em></h2>
+          <p class="lead" data-reveal>An intimate celebration hosted across two sessions. Our shuttle runs according to your RSVP session.</p>
         </div>
 
-        <div class="sessions-grid">
-          <article class="session-card" data-reveal>
-            <div class="session-badge">Session 1 · RSVP 1</div>
-            <h3 class="session-time">5:00 PM – 7:00 PM</h3>
-            <p class="session-desc">Early arrival, garden mingling &amp; first reception seating. Complimentary shuttle runs continuously from Metro Parking during this window.</p>
-          </article>
-
-          <article class="session-card" data-reveal>
-            <div class="session-badge">Session 2 · RSVP 2</div>
-            <h3 class="session-time">7:30 PM – 10:30 PM</h3>
-            <p class="session-desc">Evening celebration, dinner reception &amp; toasts. Complimentary shuttle runs continuously from Metro Parking during this window.</p>
-          </article>
-        </div>
-
-        <p class="schedule-note">
-          <strong>Ceremony &amp; Main Celebration:</strong> Begins at <strong>6:00 PM</strong> at De Romance. Please select your preferred arrival &amp; shuttle session when submitting your RSVP below.
-        </p>
+        <ol class="timeline" id="timeline">
+          <li class="tl-item">
+            <time class="tl-time">5:00 PM</time>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body">
+              <h3>First Session Begins</h3>
+              <p>RSVP 1 guests arrive Â· shuttle service from Metro Parking starts.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time class="tl-time">6:00 PM</time>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body">
+              <h3>The Celebration</h3>
+              <p>Andrew &amp; Kenisha celebrate their wedding with family and friends.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time class="tl-time">7:00 PM</time>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body">
+              <h3>First Session Ends</h3>
+              <p>Shuttle service for RSVP 1 concludes.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time class="tl-time">7:30 PM</time>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body">
+              <h3>Second Session Begins</h3>
+              <p>RSVP 2 guests arrive Â· shuttle service resumes.</p>
+            </div>
+          </li>
+          <li class="tl-item">
+            <time class="tl-time">10:30 PM</time>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-body">
+              <h3>The Evening Concludes</h3>
+              <p>Shuttle service for RSVP 2 ends. Thank you for celebrating with us!</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Directions, Parking & Shuttle -->
-    <section id="directions" class="section section-tinted">
+    <!-- ============ GETTING THERE ============ -->
+    <section class="section journey" id="journey">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Travel &amp; Arrival Guide</p>
-          <h2 class="section-title">Directions, Parking &amp; Shuttle</h2>
-          <p class="section-lead">Everything you need for a smooth, stress-free arrival at De Romance.</p>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Getting There</p>
+          <h2 class="display" data-reveal>Parking &amp; <em>Shuttle</em></h2>
+          <p class="lead" data-reveal>Parking at the venue is limited. Here's the smoothest way to join us.</p>
         </div>
 
-        <!-- Important Driver Request Callout -->
-        <aside class="callout-card" aria-label="A kind request for drivers">
-          <div class="callout-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M6 17l1.5-6.5A2 2 0 0 1 9.45 9h5.1a2 2 0 0 1 1.95 1.5L18 17"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
-          </div>
-          <div>
-            <h3 class="callout-title">A Kind Request for Drivers</h3>
-            <p>Parking at the venue is very limited. Kindly <strong>drop your family off at De Romance first</strong>, then proceed to park at Metro Parking and take our complimentary shuttle back to the venue.</p>
-          </div>
-        </aside>
-
-        <div class="logistics-grid">
-          <!-- Card 1: Venue Directions -->
-          <article class="info-card" data-reveal>
-            <div class="card-step">Step 1 · Drop-Off &amp; Venue</div>
-            <h3 class="card-title">De Romance</h3>
-            <p class="card-text">31A Lorong 2C, Johor Bahru, Johor Darul Ta'zim</p>
-            <p class="card-muted">Drop off elderly guests, children, and family members right at the venue entrance before heading to Metro Parking.</p>
-            <div class="card-actions">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=De+Romance+31A+Lorong+2C+Johor+Bahru+Johor"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline btn-sm"
-              >
-                Google Maps (Venue)
-              </a>
-              <a
-                href="https://waze.com/ul?q=De%20Romance%2031A%20Lorong%202C%20Johor%20Bahru&navigate=yes"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-ghost btn-sm"
-              >
-                Open in Waze
-              </a>
-            </div>
-          </article>
-
-          <!-- Card 2: Designated Parking -->
-          <article class="info-card" data-reveal>
-            <div class="card-step">Step 2 · Designated Parking</div>
-            <h3 class="card-title">Metro Parking</h3>
-            <p class="card-text">Please park at the designated Metro Parking area.</p>
-            <div class="tng-notice">
-              <span class="tng-badge">Touch 'n Go</span>
-              <span>Parking fee applies per entry using a <strong>Touch 'n Go card</strong>.</span>
-            </div>
-            <div class="card-actions">
-              <a
-                href="https://maps.app.goo.gl/QeuWdRm3vwcYEk6aA?g_st=ac"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary btn-sm"
-              >
-                Navigate to Metro Parking
-              </a>
-              <button type="button" class="btn btn-ghost btn-sm" id="copy-parking-btn">
-                Copy Map Link
-              </button>
-            </div>
-            <p class="copy-feedback" id="copy-parking-feedback" role="status" aria-live="polite"></p>
-          </article>
-
-          <!-- Card 3: Complimentary Shuttle -->
-          <article class="info-card info-card-wide" data-reveal>
-            <div class="card-step">Step 3 · Complimentary Shuttle Service</div>
-            <div class="shuttle-layout">
-              <div>
-                <h3 class="card-title">Shuttle Schedule</h3>
-                <p class="card-text">Our shuttle runs between <strong>Metro Parking</strong> and <strong>De Romance</strong> according to your RSVP session:</p>
-                <ul class="shuttle-times">
-                  <li>
-                    <span class="time-pill">5:00 PM – 7:00 PM</span>
-                    <span>First Session (RSVP 1)</span>
-                  </li>
-                  <li>
-                    <span class="time-pill">7:30 PM – 10:30 PM</span>
-                    <span>Second Session (RSVP 2)</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="vehicle-card" aria-label="Shuttle vehicle identification">
-                <span class="vehicle-eyebrow">Look Out For Our Shuttle</span>
-                <dl class="vehicle-specs">
-                  <div>
-                    <dt>Vehicle</dt>
-                    <dd>Toyota Vellfire</dd>
-                  </div>
-                  <div>
-                    <dt>Color</dt>
-                    <dd><span class="color-swatch" aria-hidden="true"></span> White</dd>
-                  </div>
-                  <div>
-                    <dt>Plate No.</dt>
-                    <dd><span class="license-plate">PS395</span></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive RSVP Section -->
-    <section id="rsvp" class="section">
-      <div class="container container-narrow">
-        <div class="section-header">
-          <p class="eyebrow">Kindly Respond</p>
-          <h2 class="section-title">RSVP</h2>
-          <p class="section-lead">Please let us know if you can join us and which shuttle session you prefer.</p>
-        </div>
-
-        <div class="rsvp-tabs" role="tablist" aria-label="RSVP options">
-          <button type="button" role="tab" aria-selected="true" aria-controls="panel-new-rsvp" id="tab-new-rsvp" class="rsvp-tab is-active">
-            Submit RSVP
-          </button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="panel-lookup-rsvp" id="tab-lookup-rsvp" class="rsvp-tab">
-            Update Existing RSVP
-          </button>
-        </div>
-
-        <!-- Panel 1: New / Edit RSVP Form -->
-        <div id="panel-new-rsvp" role="tabpanel" aria-labelledby="tab-new-rsvp" class="rsvp-card">
-          <div id="rsvp-edit-banner" class="edit-banner" hidden>
-            <span>Editing RSVP <strong id="editing-code-label"></strong></span>
-            <button type="button" class="btn btn-ghost btn-sm" id="cancel-edit-btn">Cancel Edit</button>
-          </div>
-
-          <form id="rsvp-form" novalidate aria-labelledby="rsvp-form-heading">
-            <h3 id="rsvp-form-heading" class="sr-only">Wedding RSVP Form</h3>
-
-            <div id="rsvp-form-alert" class="form-alert" role="alert" hidden></div>
-
-            <div class="form-group">
-              <label for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
-              <input
-                type="text"
-                id="fullName"
-                name="fullName"
-                autocomplete="name"
-                required
-                minlength="2"
-                maxlength="100"
-                placeholder="e.g., Sarah Tan"
-                aria-describedby="fullName-error"
-              >
-              <span class="field-error" id="fullName-error" aria-live="polite"></span>
+        <div class="journey-grid">
+          <div class="journey-track" id="journey-track">
+            <div class="road" aria-hidden="true">
+              <span class="road-fill"></span>
+              <span class="road-car" id="road-car">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V9.5A2.5 2.5 0 0 1 5.5 7H15l4 4h.5a1.5 1.5 0 0 1 1.5 1.5V16h-2"/><path d="M9 16h6"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M3 11h16"/></svg>
+              </span>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  autocomplete="tel"
-                  inputmode="tel"
-                  autocorrect="off"
-                  spellcheck="false"
-                  required
-                  placeholder="e.g., 012-345 6789"
-                  aria-describedby="phone-help phone-error"
-                >
-                <span class="field-hint" id="phone-help">Used to coordinate updates or edit your RSVP.</span>
-                <span class="field-error" id="phone-error" aria-live="polite"></span>
-              </div>
-
-              <div class="form-group">
-                <label for="guestsCount">Number of Guests (Pax) <span class="req" aria-hidden="true">*</span></label>
-                <div class="stepper">
-                  <button type="button" class="stepper-btn" id="pax-minus" aria-label="Decrease guests">−</button>
-                  <input
-                    type="text"
-                    id="guestsCount"
-                    name="guestsCount"
-                    inputmode="numeric"
-                    pattern="[0-9]+"
-                    value="1"
-                    required
-                    aria-describedby="guestsCount-error"
-                  >
-                  <button type="button" class="stepper-btn" id="pax-plus" aria-label="Increase guests">+</button>
+            <ol class="j-steps">
+              <li class="j-step" data-reveal>
+                <span class="j-no">Step 01</span>
+                <h3 class="j-title">Drop Off at the Venue</h3>
+                <p class="j-text"><strong>A kind request for drivers:</strong> please drop your family off at De Romance first, then proceed to park.</p>
+                <div class="btn-row">
+                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?q=De%20Romance%2031A%20Lorong%202C%20Johor%20Bahru&amp;navigate=yes">Waze to De Romance</a>
                 </div>
-                <span class="field-error" id="guestsCount-error" aria-live="polite"></span>
+              </li>
+              <li class="j-step" data-reveal>
+                <span class="j-no">Step 02</span>
+                <h3 class="j-title">Park at Metro Parking</h3>
+                <p class="j-text">Please park at our designated parking area.</p>
+                <p class="tng"><b>Touch 'n Go</b>Parking fee applies per entry using a Touch 'n Go card.</p>
+                <div class="btn-row">
+                  <a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/QeuWdRm3vwcYEk6aA?g_st=ac">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    Navigate to Metro Parking
+                  </a>
+                  <button type="button" class="btn btn-outline btn-sm" id="copy-parking-btn">Copy Link</button>
+                </div>
+                <p class="copy-note" id="copy-parking-note" role="status" aria-live="polite"></p>
+              </li>
+              <li class="j-step" data-reveal>
+                <span class="j-no">Step 03</span>
+                <h3 class="j-title">Hop on Our Shuttle</h3>
+                <p class="j-text">Our complimentary shuttle will take you from Metro Parking to De Romance, according to your RSVP session:</p>
+                <ul class="pills">
+                  <li class="pill"><span class="pill-tag">RSVP 1</span>5:00 PM â€“ 7:00 PM</li>
+                  <li class="pill"><span class="pill-tag">RSVP 2</span>7:30 PM â€“ 10:30 PM</li>
+                </ul>
+              </li>
+              <li class="j-step" data-reveal>
+                <span class="j-no">Step 04</span>
+                <h3 class="j-title">Celebrate With Us</h3>
+                <p class="j-text">Arrive relaxed and enjoy the evening â€” we can't wait to see you!</p>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="shuttle-card" id="shuttle-card" data-tilt data-reveal="right" aria-labelledby="shuttle-title">
+            <p class="eyebrow eyebrow--left">Look Out For</p>
+            <h3 class="shuttle-title" id="shuttle-title">Our Shuttle</h3>
+            <div class="shuttle-visual">
+              <div class="van">
+                <img src="/assets/vellfire.jpg" alt="Watercolor illustration of a white Toyota Vellfire" loading="lazy" width="1152" height="864">
+                <span class="van-plate" aria-hidden="true">PS395</span>
+                <span class="van-glint van-glint--a" aria-hidden="true"></span>
+                <span class="van-glint van-glint--b" aria-hidden="true"></span>
               </div>
             </div>
+            <dl class="specs">
+              <div><dt>Vehicle</dt><dd>Toyota Vellfire</dd></div>
+              <div><dt>Colour</dt><dd><span class="swatch" aria-hidden="true"></span>White</dd></div>
+              <div><dt>Plate No.</dt><dd><span class="plate">PS 395</span></dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-            <div class="form-group">
-              <label for="wishes">Wishes for Andrew &amp; Kenisha <span class="opt">(optional)</span></label>
-              <textarea
-                id="wishes"
-                name="wishes"
-                rows="3"
-                maxlength="500"
-                placeholder="Share a blessing, prayer, or warm wish for the couple..."
-              ></textarea>
+    <!-- ============ RSVP ============ -->
+    <section class="section rsvp" id="rsvp">
+      <div class="container rsvp-inner">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Kindly Respond</p>
+          <h2 class="display" data-reveal>Will You <em>Join Us?</em></h2>
+          <p class="lead" data-reveal>Let us know you're coming so we can prepare a seat just for you.</p>
+        </div>
+
+        <div class="rsvp-card" data-reveal="zoom">
+          <div class="tabs" role="tablist" aria-label="RSVP options">
+            <button type="button" class="tab is-active" role="tab" id="tab-new" aria-selected="true" aria-controls="panel-new">New RSVP</button>
+            <button type="button" class="tab" role="tab" id="tab-lookup" aria-selected="false" aria-controls="panel-lookup">Update My RSVP</button>
+            <span class="tab-ink" aria-hidden="true"></span>
+          </div>
+
+          <div id="panel-new" role="tabpanel" aria-labelledby="tab-new">
+            <div class="edit-banner" id="edit-banner" hidden>
+              <span>Editing RSVP <strong id="edit-code"></strong></span>
+              <button type="button" class="btn btn-text btn-sm" id="cancel-edit-btn">Cancel</button>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-block" id="rsvp-submit-btn">
-              Confirm RSVP
-            </button>
-          </form>
+            <form id="rsvp-form" novalidate aria-labelledby="rsvp-form-title">
+              <h3 class="sr-only" id="rsvp-form-title">RSVP form</h3>
+              <div class="form-alert" id="rsvp-alert" role="alert" hidden></div>
 
-          <!-- Success Confirmation -->
-          <div id="rsvp-success" class="rsvp-success" hidden tabindex="-1">
-            <div class="success-icon" aria-hidden="true">✓</div>
-            <h3>Thank You, <span id="success-name"></span>!</h3>
-            <p id="success-message">Your RSVP has been recorded.</p>
-            <div class="confirmation-box">
-              <span class="conf-label">Your Confirmation Code</span>
-              <strong class="conf-code" id="success-code"></strong>
-              <span class="conf-hint">Save this code if you ever need to update your attendance or guest count.</span>
-            </div>
-            <div class="success-actions">
-              <a href="/api/calendar.ics" class="btn btn-outline" download>Add to Calendar</a>
-              <button type="button" class="btn btn-ghost" id="edit-submitted-btn">Edit This RSVP</button>
+              <div class="field">
+                <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" name="fullName" autocomplete="name" required minlength="2" maxlength="100" placeholder=" " enterkeyhint="next" aria-describedby="fullName-error">
+                <span class="field-error" id="fullName-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone / WhatsApp No. <span aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder=" " enterkeyhint="next" aria-describedby="phone-hint phone-error">
+                <span class="field-hint" id="phone-hint">Used only to confirm or update your RSVP.</span>
+                <span class="field-error" id="phone-error"></span>
+              </div>
+
+              <div class="pax" role="group" aria-labelledby="pax-label">
+                <div class="pax-copy">
+                  <span class="pax-title" id="pax-label">Number of Guests</span>
+                  <span class="pax-sub">Including yourself</span>
+                </div>
+                <div class="pax-ctrl">
+                  <button type="button" class="pax-btn" id="pax-minus" aria-label="Fewer guests">âˆ’</button>
+                  <input type="text" class="pax-val" id="guestsCount" name="guestsCount" value="1" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-labelledby="pax-label" aria-describedby="guestsCount-error">
+                  <button type="button" class="pax-btn" id="pax-plus" aria-label="More guests">+</button>
+                </div>
+              </div>
+              <span class="field-error" id="guestsCount-error"></span>
+
+              <div class="field field--area">
+                <label for="wishesText">Wishes for the Couple <span class="opt">(optional)</span></label>
+                <textarea id="wishesText" name="wishes" rows="4" maxlength="500" placeholder=" " aria-describedby="wishes-count wishesText-error"></textarea>
+                <span class="field-count" id="wishes-count">0 / 500</span>
+                <span class="field-error" id="wishesText-error"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="rsvp-submit">
+                <span class="btn-label">Send My RSVP</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <!-- Success: Guest Pass -->
+            <div class="success" id="rsvp-success" hidden tabindex="-1">
+              <p class="success-title">Thank you, <span id="success-name"></span>!</p>
+              <p class="success-msg" id="success-msg">Your seat is saved. We can't wait to celebrate with you.</p>
+
+              <div class="pass" id="guest-pass">
+                <div class="pass-main">
+                  <span class="pass-kicker">Wedding Guest Pass</span>
+                  <span class="pass-names">Andrew &amp; Kenisha</span>
+                  <dl class="pass-grid">
+                    <div class="span-2"><dt>Guest</dt><dd id="pass-name"></dd></div>
+                    <div><dt>Admit</dt><dd id="pass-pax"></dd></div>
+                    <div><dt>Date</dt><dd>Sat, 27 Feb 2027</dd></div>
+                    <div><dt>Time</dt><dd>6:00 PM</dd></div>
+                    <div><dt>Venue</dt><dd>De Romance</dd></div>
+                  </dl>
+                </div>
+                <div class="pass-stub">
+                  <span class="pass-stub-label">Confirmation</span>
+                  <strong class="pass-code" id="pass-code"></strong>
+                  <span class="pass-stub-mono" aria-hidden="true">A&amp;K</span>
+                </div>
+              </div>
+
+              <div class="btn-row btn-row--center">
+                <button type="button" class="btn btn-primary" id="save-pass-btn">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+                  Save Guest Pass
+                </button>
+                <button type="button" class="btn btn-outline" id="edit-submitted-btn">Edit RSVP</button>
+              </div>
+              <p class="copy-note" id="save-pass-note" role="status" aria-live="polite"></p>
             </div>
           </div>
-        </div>
 
-        <!-- Panel 2: Lookup Existing RSVP -->
-        <div id="panel-lookup-rsvp" role="tabpanel" aria-labelledby="tab-lookup-rsvp" class="rsvp-card" hidden>
-          <form id="lookup-form" novalidate>
-            <p class="card-text">Enter your <strong>Confirmation Code</strong> (e.g., <code>AK-AB1234</code>) and your <strong>Phone Number</strong> to load and update your RSVP.</p>
-            <div id="lookup-alert" class="form-alert" role="alert" hidden></div>
-
-            <div class="form-row">
-              <div class="form-group">
+          <div id="panel-lookup" role="tabpanel" aria-labelledby="tab-lookup" hidden>
+            <form id="lookup-form" novalidate>
+              <p class="lookup-intro">Enter your confirmation code (e.g. <code>AK-AB1234</code>) or phone number, and verify with your phone number.</p>
+              <div class="form-alert" id="lookup-alert" role="alert" hidden></div>
+              <div class="field">
                 <label for="lookup-query">Confirmation Code or Phone</label>
-                <input
-                  type="text"
-                  id="lookup-query"
-                  name="q"
-                  required
-                  autocorrect="off"
-                  autocapitalize="characters"
-                  spellcheck="false"
-                  placeholder="e.g., AK-AB1234"
-                >
+                <input type="text" id="lookup-query" name="q" required autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder=" ">
               </div>
-              <div class="form-group">
+              <div class="field">
                 <label for="lookup-phone">Verify Phone Number</label>
-                <input
-                  type="tel"
-                  id="lookup-phone"
-                  name="phone"
-                  required
-                  placeholder="e.g., 012-345 6789"
-                >
+                <input type="tel" id="lookup-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder=" ">
               </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block" id="lookup-submit-btn">Find My RSVP</button>
-          </form>
+              <button type="submit" class="btn btn-primary btn-block" id="lookup-submit">Find My RSVP</button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Wedding Wishes Wall -->
-    <section id="wishes" class="section section-tinted">
+    <!-- ============ WISHES ============ -->
+    <section class="section wishes" id="wishes">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Guestbook</p>
-          <h2 class="section-title">Warm Wishes</h2>
-          <p class="section-lead">Blessings and notes shared by family and friends.</p>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Guestbook</p>
+          <h2 class="display" data-reveal>Love <em>Notes</em></h2>
+          <p class="lead" data-reveal>Blessings and warm wishes from our family and friends.</p>
         </div>
-        <div id="wishes-grid" class="wishes-grid" aria-live="polite">
-          <p class="empty-wishes">Loading wishes...</p>
-        </div>
+      </div>
+      <div class="wishes-stage" id="wishes-stage" aria-live="polite">
+        <p class="wishes-empty">Loading wishesâ€¦</p>
+      </div>
+      <div class="btn-row btn-row--center wishes-cta" data-reveal>
+        <a href="#rsvp" class="btn btn-outline">Leave a Wish</a>
       </div>
     </section>
 
-    <!-- Contacts & QR Share -->
-    <section id="contacts" class="section">
+    <!-- ============ HELP & SHARE ============ -->
+    <section class="section help" id="help">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Our Family Is Just a Call Away</p>
-          <h2 class="section-title">Need Assistance?</h2>
-          <p class="section-lead">Contact us anytime if you need help with directions, parking, or the shuttle.</p>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Our Family Is Just a Call Away</p>
+          <h2 class="display" data-reveal>Need a <em>Hand?</em></h2>
+          <p class="lead" data-reveal>Contact us if you need any assistance with directions, parking or the shuttle.</p>
         </div>
 
-        <div class="contacts-grid">
-          <article class="contact-card">
+        <div class="help-grid">
+          <article class="contact" data-reveal data-tilt>
+            <span class="contact-avatar" aria-hidden="true">T</span>
             <h3 class="contact-name">Bro. Timothy</h3>
             <p class="contact-phone">011-2178 1622</p>
-            <div class="contact-actions">
-              <a href="tel:+601121781622" class="btn btn-outline btn-sm">Call</a>
-              <a href="https://wa.me/601121781622" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+            <div class="btn-row btn-row--center">
+              <a class="btn btn-outline btn-sm" href="tel:+601121781622">Call</a>
+              <a class="btn btn-primary btn-sm" href="https://wa.me/601121781622" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </article>
-
-          <article class="contact-card">
+          <article class="contact" data-reveal data-tilt style="--rd:.1s">
+            <span class="contact-avatar" aria-hidden="true">SK</span>
             <h3 class="contact-name">Bro. S Kannan</h3>
             <p class="contact-phone">012-753 7992</p>
-            <div class="contact-actions">
-              <a href="tel:+60127537992" class="btn btn-outline btn-sm">Call</a>
-              <a href="https://wa.me/60127537992" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp</a>
+            <div class="btn-row btn-row--center">
+              <a class="btn btn-outline btn-sm" href="tel:+60127537992">Call</a>
+              <a class="btn btn-primary btn-sm" href="https://wa.me/60127537992" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             </div>
           </article>
-
-          <article class="contact-card qr-card">
-            <img src="/api/qr" alt="QR Code for Andrew and Kenisha's Wedding E-Card" width="128" height="128" class="qr-image">
-            <div>
-              <h3 class="contact-name">RSVP &amp; Directions QR</h3>
-              <p class="card-muted">Scan or save this QR code to open the e-card anytime.</p>
-              <a href="/api/qr" download="andrew-kenisha-wedding-qr.svg" class="utility-link">Download QR (SVG)</a>
+          <article class="contact contact--share" data-reveal data-tilt style="--rd:.2s">
+            <img src="/api/qr" alt="QR code linking to this wedding invitation" width="120" height="120" class="qr" loading="lazy">
+            <h3 class="contact-name">Share the Invitation</h3>
+            <div class="btn-row btn-row--center">
+              <button type="button" class="btn btn-primary btn-sm" id="share-btn">Share</button>
+              <a class="btn btn-outline btn-sm" href="/api/qr" download="andrew-kenisha-wedding-qr.svg">Save QR</a>
             </div>
+            <p class="copy-note" id="share-note" role="status" aria-live="polite"></p>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- ============ FINALE ============ -->
+    <footer class="finale">
+      <div class="finale-copy">
+        <p class="finale-script" data-reveal>With love,</p>
+        <p class="finale-names" data-reveal>Andrew <span>&amp;</span> Kenisha</p>
+        <p class="finale-date" data-reveal>27 Â· 02 Â· 2027</p>
+      </div>
+      <img src="/assets/arches.jpg" class="finale-img" alt="" aria-hidden="true" loading="lazy" width="1240" height="458">
+      <p class="finale-links">
+        <button type="button" class="link-btn" id="view-cards-btn">View printed invitation</button>
+        <span aria-hidden="true">Â·</span>
+        <a href="/admin">Couple's portal</a>
+      </p>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-names">Andrew Kannan &amp; Kenisha Mary Asudasan · 27 February 2027</p>
-      <p class="footer-links">
-        <button type="button" class="footer-link-btn" id="footer-cards-btn">View Print Cards</button>
-        <span aria-hidden="true">·</span>
-        <a href="/admin">Couple's RSVP Portal</a>
-      </p>
-    </div>
-  </footer>
+  <!-- Floating controls -->
+  <button type="button" class="music-btn" id="music-btn" aria-pressed="false" aria-label="Play background music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
 
-  <!-- Mobile Sticky Action Bar -->
-  <nav class="mobile-bottom-bar" aria-label="Quick actions">
-    <a href="#directions" class="mobile-bar-item">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
-      <span>Directions</span>
+  <nav class="dock" aria-label="Quick navigation">
+    <a href="#date" data-nav="date">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Date</span>
     </a>
-    <a href="#rsvp" class="mobile-bar-item mobile-bar-primary">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-      <span>RSVP Now</span>
+    <a href="#venue" data-nav="venue">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span>Venue</span>
     </a>
-    <a href="#contacts" class="mobile-bar-item">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-      <span>Contact</span>
+    <a href="#rsvp" data-nav="rsvp" class="dock-rsvp">
+      <span class="dock-rsvp-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>
+      <span>RSVP</span>
+    </a>
+    <a href="#journey" data-nav="journey">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16V9.5A2.5 2.5 0 0 1 5.5 7H15l4 4h.5a1.5 1.5 0 0 1 1.5 1.5V16h-2"/><path d="M9 16h6"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+      <span>Shuttle</span>
+    </a>
+    <a href="#help" data-nav="help">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      <span>Help</span>
     </a>
   </nav>
 
-  <!-- Native Modal Dialog for Original Draft Cards -->
-  <dialog id="print-cards-dialog" class="cards-dialog" closedby="any" aria-labelledby="cards-dialog-title">
-    <div class="dialog-header">
-      <h1 id="cards-dialog-title" class="dialog-title">Original Invitation Cards</h1>
-      <button type="button" class="btn btn-ghost btn-sm" id="close-cards-btn" aria-label="Close dialog" autofocus>Close</button>
+  <dialog class="cards-dialog" id="cards-dialog" closedby="any" aria-labelledby="cards-dialog-title">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="cards-dialog-title">The Printed Invitation</h1>
+      <button type="button" class="btn btn-outline btn-sm" id="close-cards-btn" autofocus>Close</button>
     </div>
-    <div class="dialog-cards-grid">
-      <figure>
-        <img src="/assets/card-front.png" alt="Front of wedding invitation card" loading="lazy">
-        <figcaption>Front Invitation</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/card-back.png" alt="Back of wedding invitation card with details" loading="lazy">
-        <figcaption>Celebration Details</figcaption>
-      </figure>
+    <div class="dialog-grid">
+      <figure><img src="/assets/card-front.png" alt="Front of the printed wedding invitation" loading="lazy"><figcaption>Invitation</figcaption></figure>
+      <figure><img src="/assets/card-back.png" alt="Back of the printed wedding invitation with parking and contact details" loading="lazy"><figcaption>Details</figcaption></figure>
     </div>
   </dialog>
 
-  <script src="/js/app.js" defer></script>
+  <script src="/js/music.js?v=5" defer></script>
+  <script src="/js/app.js?v=5" defer></script>
 </body>
 </html>

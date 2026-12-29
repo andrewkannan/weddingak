@@ -126,5 +126,38 @@
   });
 
   filterSearch.addEventListener('input', loadDashboard);
+
+  // Personalised invitation link generator
+  const inviteForm = document.getElementById('invite-form');
+  const inviteName = document.getElementById('invite-name');
+  const inviteResult = document.getElementById('invite-result');
+  const inviteLink = document.getElementById('invite-link');
+  const inviteStatus = document.getElementById('invite-status');
+  const waInviteBtn = document.getElementById('wa-invite-btn');
+
+  inviteForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = inviteName.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!name) {
+      inviteName.focus();
+      return;
+    }
+    const url = `${window.location.origin}/?to=${encodeURIComponent(name)}`;
+    inviteLink.value = url;
+    const message = `Dear ${name},\n\nWith joyful hearts, Andrew & Kenisha invite you to celebrate their wedding on Saturday, 27 February 2027 at 6:00 PM, De Romance, Johor Bahru.\n\nOpen your invitation & RSVP here:\n${url}`;
+    waInviteBtn.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    inviteStatus.textContent = '';
+    inviteResult.hidden = false;
+  });
+
+  document.getElementById('copy-invite-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(inviteLink.value);
+      inviteStatus.textContent = 'Link copied to clipboard.';
+    } catch {
+      inviteLink.select();
+      inviteStatus.textContent = 'Press Ctrl+C (or long-press) to copy the selected link.';
+    }
+  });
   loadDashboard();
 })();

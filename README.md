@@ -4,16 +4,14 @@ A responsive, production-ready wedding e-card web application built with Node.js
 
 ## Features
 
-- **Digital Wedding Card:** Faithful to the printed invitation design with live countdown to **Saturday, 27 February 2027 at 6:00 PM**, **Add to Calendar (`.ics`)**, **Share Invitation**, and a **View Print Cards** modal.
-- **Directions, Parking & Shuttle Guide (English):**
-  - Venue directions for **De Romance** (Google Maps & Waze)
-  - Driver drop-off courtesy notice
-  - **Metro Parking** Google Maps link & Touch 'n Go payment notice
-  - Complimentary **White Toyota Vellfire (`PS395`)** shuttle schedule for **Session 1 (5:00 PM – 7:00 PM)** and **Session 2 (7:30 PM – 10:30 PM)**
-- **Interactive RSVP & Lookup:** Guests can submit their attendance, preferred session, guest count, transport mode, dietary notes, and wishes, receive a confirmation code (`AK-XXXX`), and update their RSVP later.
-- **Live Guestbook / Wishes Wall:** Displays warm wishes submitted by guests.
-- **Dynamic QR Code:** `/api/qr` generates an SVG QR code pointing to your live hosted URL.
-- **Couple's Admin Portal (`/admin`):** Password-protected dashboard showing total pax, Session 1 vs Session 2 counts, shuttle headcount, search/filters, wish moderation, and one-click CSV export.
+- **Cinematic envelope intro:** a 3D envelope with a sage wax seal. Tapping the seal opens the flap, slides the letter out, and fades into the site.
+- **Personalised invitations:** `/?to=Uncle%20David` greets the guest by name on the envelope and in the invitation, pre-fills their RSVP name, and personalises the WhatsApp/Facebook link-preview title. Links are generated in the admin portal (with a one-tap WhatsApp share).
+- **Procedural music box:** a soft rendition of Pachelbel's Canon in D (public domain) synthesised live with the Web Audio API. It starts when the seal is opened, has a floating toggle, pauses when the tab is hidden, and remembers when a guest mutes it.
+- **Motion design:** the couple's names are written in with an ink effect, the hero art is revealed inside an arch with a slow zoom, doves fly across the hero, petals and gold dust drift, invitation text reveals word by word as you scroll, parallax runs on the hero and dusk sections, the timeline line draws itself, a car travels along the parking & shuttle route, the date is circled by hand-drawn ink, the countdown ticks, the van drives in with headlight glints, cards tilt in 3D on desktop, and petal confetti bursts on RSVP. All of it respects `prefers-reduced-motion`.
+- **Sections:** Save the Date (calendar week strip, countdown, Google Calendar + `.ics`), Venue, Order of the Night, Parking & Shuttle (drop-off → Metro Parking with Touch 'n Go → white Toyota Vellfire `PS395` shuttle for RSVP 1: 5:00–7:00 PM and RSVP 2: 7:30–10:30 PM), RSVP, Love Notes guestbook marquee, Need a Hand? contacts, QR & share.
+- **RSVP (name, phone, pax, wishes):** gives a confirmation code (`AK-XXXXXX`) and a printable **Guest Pass** ticket that can be saved as a PNG (share sheet on mobile, download on desktop). Guests can look up and edit their RSVP.
+- **Couple's portal (`/admin`):** password-protected. Shows RSVP & pax totals, search, wish moderation, delete, CSV export and the personalised link generator.
+- **Share previews:** Open Graph image/title for WhatsApp, Facebook and Telegram link previews.
 
 ## Local Development
 

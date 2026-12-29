@@ -51,6 +51,20 @@ test('Wedding E-Card API end-to-end flow', async (t) => {
   assert.equal(health.status, 200);
   assert.equal(health.json.ok, true);
 
+  // 1b. Index page renders share-preview meta with origin + personalised title (escaped)
+  const home = await request(server, 'GET', '/');
+  assert.equal(home.status, 200);
+  assert.match(home.text, /<meta property="og:image" content="http:\/\/127\.0\.0\.1:\d+\/assets\/og-card\.jpg">/);
+  assert.doesNotMatch(home.text, /%%ORIGIN%%|%%OG_TITLE%%/);
+
+  const personalised = await request(server, 'GET', `/?to=${encodeURIComponent('Uncle <b>Ben</b>')}`);
+  assert.equal(personalised.status, 200);
+  assert.match(personalised.text, /Uncle &lt;b&gt;Ben&lt;\/b&gt;, you&#39;re invited/);
+  assert.doesNotMatch(personalised.text, /<b>Ben<\/b>/);
+
+  const rawIndex = await request(server, 'GET', '/index.html');
+  assert.equal(rawIndex.status, 301);
+
   // 2. Calendar ICS & QR
   const ics = await request(server, 'GET', '/api/calendar.ics');
   assert.equal(ics.status, 200);
