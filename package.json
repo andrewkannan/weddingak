@@ -1,0 +1,21 @@
+{
+  "name": "andrew-kenisha-wedding-ecard",
+  "version": "1.0.0",
+  "description": "Wedding E-Card, RSVP, Directions, and Parking & Shuttle Guide for Andrew Kannan & Kenisha Mary Asudasan",
+  "main": "server.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "qrcode": "^1.5.4"
+  }
+}
