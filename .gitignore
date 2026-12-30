@@ -5,3 +5,6 @@ data/
 *.db-wal
 *.db-shm
 .DS_Store
+
+# Source media (only the extracted public/assets/music.m4a is deployed)
+*.mp4
