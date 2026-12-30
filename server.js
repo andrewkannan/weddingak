@@ -119,7 +119,9 @@ export function createApp({
     const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
     const guestsCount = Number.parseInt(body.guestsCount, 10);
-    const wishes = typeof body.wishes === 'string' ? body.wishes.trim() : '';
+    // Wishes are no longer collected by the e-card. Leave them undefined when the field is
+    // absent so updating an RSVP keeps any wish a guest submitted earlier.
+    const wishes = typeof body.wishes === 'string' ? body.wishes.trim() : undefined;
 
     if (fullName.length < 2 || fullName.length > 100) {
       errors.fullName = 'Please enter your full name (2–100 characters).';
@@ -130,7 +132,7 @@ export function createApp({
     if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 10) {
       errors.guestsCount = 'Please select between 1 and 10 guests.';
     }
-    if (wishes.length > 500) {
+    if (wishes !== undefined && wishes.length > 500) {
       errors.wishes = 'Wishes must be 500 characters or fewer.';
     }
 

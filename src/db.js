@@ -144,7 +144,7 @@ export function createDatabase(dbPath = process.env.DATABASE_PATH || DEFAULT_DB_
       guestsCount,
       transportMode,
       input.dietaryNotes || null,
-      input.wishes || null,
+      input.wishes === undefined ? existing.wishes : input.wishes || null,
       now,
       existing.confirmation_code
     );

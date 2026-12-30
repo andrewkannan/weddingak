@@ -11,8 +11,6 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  const WEDDING_START = new Date('2027-02-27T18:00:00+08:00').getTime();
-  const WEDDING_END = new Date('2027-02-27T22:30:00+08:00').getTime();
   const METRO_PARKING_URL = 'https://maps.app.goo.gl/QeuWdRm3vwcYEk6aA?g_st=ac';
 
   /* ------------------------------------------------------------------
@@ -55,8 +53,10 @@
     const canvas = $('#petals');
     if (!canvas || reduceMotion) return { start() {}, burst() {} };
     const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const small = window.innerWidth < 700;
+    // Petals are soft shapes: a lower backing-store resolution on phones keeps the
+    // full-screen canvas cheap so it never competes with native scrolling.
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
     const flakes = [];
     const confetti = [];
     let w = 0;
@@ -177,7 +177,7 @@
       if (running) return;
       running = true;
       resize();
-      const count = small ? 22 : 38;
+      const count = small ? 16 : 32;
       for (let i = 0; i < count; i++) flakes.push(makeFlake(true));
       rafId = requestAnimationFrame(frame);
       window.addEventListener('resize', resize);
@@ -211,37 +211,17 @@
   })();
 
   /* ------------------------------------------------------------------
-     4. Scroll engine: progress, topbar, parallax, word reveal,
-        timeline & journey progress
+     4. Scroll state: progress bar + topbar/dock visibility.
+        Kept deliberately tiny: nothing here moves page content, so the
+        browser's native (compositor) scrolling stays smooth. Scroll-linked
+        motion lives in CSS scroll-driven animations where supported.
      ------------------------------------------------------------------ */
   const progressBar = $('#progress-bar');
   const topbar = $('#topbar');
   const hero = $('#home');
-  const parallaxEls = reduceMotion ? [] : $$('[data-parallax]');
-  const timeline = $('#timeline');
-  const tlItems = $$('.tl-item');
-  const journey = $('#journey-track');
-  const road = journey ? $('.road', journey) : null;
-  const jSteps = $$('.j-step');
-
-  const wordBlocks = $$('[data-words]').map((el) => {
-    const text = el.textContent.trim();
-    const words = text.split(/\s+/);
-    el.textContent = '';
-    const label = document.createElement('span');
-    label.className = 'sr-only';
-    label.textContent = text;
-    el.appendChild(label);
-    const spans = words.map((word, i) => {
-      const span = document.createElement('span');
-      span.className = 'w';
-      span.setAttribute('aria-hidden', 'true');
-      span.textContent = i < words.length - 1 ? `${word} ` : word;
-      el.appendChild(span);
-      return span;
-    });
-    return { el, spans };
-  });
+  const cssScrollTimeline =
+    !reduceMotion && window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  let heroHeight = hero.offsetHeight;
 
   let ticking = false;
   function onScroll() {
@@ -255,52 +235,27 @@
     ticking = false;
     const y = window.scrollY;
     const vh = window.innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
 
-    progressBar.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1) : 0})`;
-    topbar.classList.toggle('is-shown', y > hero.offsetHeight * 0.7);
+    if (!cssScrollTimeline) {
+      const max = document.documentElement.scrollHeight - vh;
+      progressBar.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1) : 0})`;
+    }
+    topbar.classList.toggle('is-shown', y > heroHeight * 0.7);
     body.classList.toggle('is-scrolled', y > 80);
-
-    for (const el of parallaxEls) {
-      const r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) continue;
-      const speed = parseFloat(el.dataset.parallax) || 0.15;
-      const offset = (r.top + r.height / 2 - vh / 2) * -speed;
-      el.style.setProperty('--py', `${offset.toFixed(1)}px`);
-    }
-
-    for (const block of wordBlocks) {
-      const r = block.el.getBoundingClientRect();
-      if (r.top > vh || r.bottom < 0) continue;
-      const p = reduceMotion ? 1 : clamp((vh * 0.9 - r.top) / (vh * 0.45 + r.height * 0.6), 0, 1);
-      const lit = p * block.spans.length;
-      block.spans.forEach((span, i) => {
-        span.style.opacity = (0.14 + clamp(lit - i, 0, 1) * 0.86).toFixed(3);
-      });
-    }
-
-    const trigger = vh * 0.62;
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      timeline.style.setProperty('--tl', clamp((trigger - r.top) / r.height, 0, 1).toFixed(4));
-      for (const item of tlItems) {
-        item.classList.toggle('is-lit', item.getBoundingClientRect().top + 14 < trigger);
-      }
-    }
-
-    if (journey && road) {
-      const r = journey.getBoundingClientRect();
-      const p = clamp((trigger - r.top) / (r.height * 0.92), 0, 1);
-      journey.style.setProperty('--jp', p.toFixed(4));
-      journey.style.setProperty('--jy', `${(p * road.offsetHeight).toFixed(1)}px`);
-      for (const step of jSteps) {
-        step.classList.toggle('is-lit', step.getBoundingClientRect().top + 10 < trigger);
-      }
-    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', () => {
+    heroHeight = hero.offsetHeight;
+    onScroll();
+  });
+
+  // Pause the hero doves while the hero is off-screen so they cost nothing during scrolling.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('is-offscreen', !entry.isIntersecting);
+    }).observe(hero);
+  }
 
   /* ------------------------------------------------------------------
      5. Envelope intro & site reveal
@@ -382,72 +337,14 @@
       },
       { rootMargin: '-45% 0px -50% 0px' }
     );
-    ['date', 'venue', 'schedule', 'journey', 'rsvp', 'wishes', 'help'].forEach((id) => {
+    ['home', 'venue', 'journey', 'rsvp', 'help'].forEach((id) => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });
   }
 
   /* ------------------------------------------------------------------
-     7. Countdown + twinkling lights
-     ------------------------------------------------------------------ */
-  const cdEls = {
-    days: $('[data-cd="days"]'),
-    hours: $('[data-cd="hours"]'),
-    mins: $('[data-cd="mins"]'),
-    secs: $('[data-cd="secs"]'),
-  };
-  const countdown = $('#countdown');
-  const cdDone = $('#cd-done');
-
-  function setUnit(el, value) {
-    if (el.textContent === value) return;
-    el.textContent = value;
-    if (!reduceMotion) {
-      el.classList.remove('tick');
-      void el.offsetWidth;
-      el.classList.add('tick');
-    }
-  }
-
-  function tickCountdown() {
-    const now = Date.now();
-    if (now >= WEDDING_START) {
-      countdown.hidden = true;
-      cdDone.hidden = false;
-      cdDone.textContent = now < WEDDING_END ? 'Today is the day!' : 'Thank you for celebrating with us';
-      return false;
-    }
-    const diff = WEDDING_START - now;
-    setUnit(cdEls.days, String(Math.floor(diff / 86400000)));
-    setUnit(cdEls.hours, String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
-    setUnit(cdEls.mins, String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
-    setUnit(cdEls.secs, String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
-    return true;
-  }
-  if (tickCountdown()) {
-    const cdTimer = setInterval(() => {
-      if (!tickCountdown()) clearInterval(cdTimer);
-    }, 1000);
-  }
-
-  const twinkles = $('#twinkles');
-  if (twinkles && !reduceMotion) {
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 30; i++) {
-      const s = document.createElement('span');
-      s.style.left = `${Math.random() * 100}%`;
-      s.style.top = `${Math.random() * 60}%`;
-      s.style.setProperty('--t', `${2 + Math.random() * 3}s`);
-      s.style.setProperty('--td', `${-Math.random() * 4}s`);
-      s.style.scale = String(0.5 + Math.random() * 0.9);
-      frag.appendChild(s);
-    }
-    twinkles.appendChild(frag);
-  }
-
-  /* ------------------------------------------------------------------
-     8. 3D tilt (desktop pointers only)
+     7. 3D tilt (desktop pointers only)
      ------------------------------------------------------------------ */
   if (finePointer && !reduceMotion) {
     $$('[data-tilt]').forEach((el) => {
@@ -468,7 +365,7 @@
   }
 
   /* ------------------------------------------------------------------
-     9. Copy parking link, share, printed-cards dialog
+     8. Copy parking link, share, printed-cards dialog
      ------------------------------------------------------------------ */
   async function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -530,7 +427,7 @@
   }
 
   /* ------------------------------------------------------------------
-     10. RSVP (name, phone, pax, wishes) + lookup / edit
+     9. RSVP (name, phone, pax) + lookup / edit
      ------------------------------------------------------------------ */
   const tabs = $('.tabs');
   const tabNew = $('#tab-new');
@@ -560,14 +457,12 @@
   const nameInput = $('#fullName');
   const phoneInput = $('#phone');
   const paxInput = $('#guestsCount');
-  const wishesInput = $('#wishesText');
-  const wishesCount = $('#wishes-count');
 
   let editingCode = null;
   let editingVerifyPhone = null;
   let lastRsvp = null;
 
-  const FIELD_IDS = { fullName: 'fullName', phone: 'phone', guestsCount: 'guestsCount', wishes: 'wishesText' };
+  const FIELD_IDS = { fullName: 'fullName', phone: 'phone', guestsCount: 'guestsCount' };
 
   function setError(field, message) {
     const id = FIELD_IDS[field] || field;
@@ -598,10 +493,6 @@
   $('#pax-plus').addEventListener('click', () => setPax((Number.parseInt(paxInput.value, 10) || 1) + 1));
   paxInput.addEventListener('blur', () => setPax(paxInput.value, false));
 
-  wishesInput.addEventListener('input', () => {
-    wishesCount.textContent = `${wishesInput.value.length} / 500`;
-  });
-
   function defaultSubmitLabel() {
     return editingCode ? 'Save My Changes' : 'Send My RSVP';
   }
@@ -615,8 +506,6 @@
   function fillForm(rsvp) {
     nameInput.value = rsvp.fullName || '';
     phoneInput.value = rsvp.phone || '';
-    wishesInput.value = rsvp.wishes || '';
-    wishesCount.textContent = `${wishesInput.value.length} / 500`;
     setPax(rsvp.guestsCount || 1, false);
   }
 
@@ -641,7 +530,6 @@
     form.reset();
     if (guestName) nameInput.value = guestName;
     setPax(1, false);
-    wishesCount.textContent = '0 / 500';
     submitLabel.textContent = defaultSubmitLabel();
   }
   $('#cancel-edit-btn').addEventListener('click', exitEditMode);
@@ -692,7 +580,6 @@
     const fullName = nameInput.value.trim();
     const phone = phoneInput.value.trim();
     const guestsCount = Number.parseInt(paxInput.value, 10);
-    const wishes = wishesInput.value.trim();
 
     let firstInvalid = null;
     if (fullName.length < 2) {
@@ -721,7 +608,6 @@
           fullName,
           phone,
           guestsCount,
-          wishes,
           verifyPhone: editingVerifyPhone || phone,
         }),
       });
@@ -747,7 +633,6 @@
       editingCode = null;
       editingVerifyPhone = null;
       showSuccess(data.rsvp);
-      loadWishes();
     } catch {
       showAlert('Network error — please check your connection and try again.');
     } finally {
@@ -796,7 +681,7 @@
   });
 
   /* ------------------------------------------------------------------
-     11. Guest pass → PNG (share sheet on mobile, download on desktop)
+     10. Guest pass → PNG (share sheet on mobile, download on desktop)
      ------------------------------------------------------------------ */
   function loadImage(src) {
     return new Promise((resolve, reject) => {
@@ -956,83 +841,7 @@
   });
 
   /* ------------------------------------------------------------------
-     12. Wishes marquee
-     ------------------------------------------------------------------ */
-  const wishesStage = $('#wishes-stage');
-
-  function wishCard(item) {
-    const fig = document.createElement('figure');
-    fig.className = 'wish';
-    const p = document.createElement('blockquote');
-    p.textContent = item.wishes;
-    const foot = document.createElement('figcaption');
-    foot.textContent = `— ${item.fullName}`;
-    fig.append(p, foot);
-    return fig;
-  }
-
-  function buildMarquee(items, reverse) {
-    const row = document.createElement('div');
-    row.className = `marquee${reverse ? ' marquee--reverse' : ''}`;
-    const repeats = Math.max(1, Math.ceil(8 / items.length));
-    const seq = [];
-    for (let i = 0; i < repeats; i++) seq.push(...items);
-    const duration = Math.max(30, seq.length * 7);
-    for (let t = 0; t < 2; t++) {
-      const track = document.createElement('div');
-      track.className = 'marquee-track';
-      track.style.setProperty('--dur', `${duration}s`);
-      if (t === 1) {
-        track.setAttribute('aria-hidden', 'true');
-        track.inert = true;
-      }
-      seq.forEach((item) => track.appendChild(wishCard(item)));
-      row.appendChild(track);
-    }
-    return row;
-  }
-
-  function showWishesMessage(text) {
-    wishesStage.textContent = '';
-    const p = document.createElement('p');
-    p.className = 'wishes-empty';
-    p.textContent = text;
-    wishesStage.appendChild(p);
-  }
-
-  async function loadWishes() {
-    try {
-      const res = await fetch('/api/wishes');
-      if (!res.ok) throw new Error('Request failed');
-      const { wishes = [] } = await res.json();
-      wishesStage.textContent = '';
-
-      if (wishes.length === 0) {
-        showWishesMessage('Be the first to leave a wish for Andrew & Kenisha when you RSVP.');
-        return;
-      }
-      if (wishes.length < 3 || reduceMotion) {
-        const wrap = document.createElement('div');
-        wrap.className = 'wishes-static';
-        wishes.forEach((w) => wrap.appendChild(wishCard(w)));
-        wishesStage.appendChild(wrap);
-        return;
-      }
-      if (wishes.length >= 6) {
-        const half = Math.ceil(wishes.length / 2);
-        wishesStage.appendChild(buildMarquee(wishes.slice(0, half), false));
-        wishesStage.appendChild(buildMarquee(wishes.slice(half), true));
-      } else {
-        wishesStage.appendChild(buildMarquee(wishes, false));
-      }
-    } catch {
-      showWishesMessage('Wishes are unavailable right now — please check back soon.');
-    }
-  }
-  loadWishes();
-
-  /* ------------------------------------------------------------------
-     13. Boot
+     11. Boot
      ------------------------------------------------------------------ */
   if (root.classList.contains('skip-intro') || !intro) {
     if (intro) intro.classList.add('is-gone');

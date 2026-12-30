@@ -71,6 +71,14 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
+/* Touch devices: drop the full-screen grain layer so nothing sits on top of the
+   page that the compositor has to blend on every scroll frame. */
+@media (hover: none) {
+  body::after {
+    display: none;
+  }
+}
+
 body.is-locked {
   overflow: hidden;
 }
@@ -82,6 +90,9 @@ body.is-locked {
 
 img {
   max-width: 100%;
+  /* Without this, the width/height attributes force a fixed pixel height and
+     images get vertically stretched whenever CSS narrows their width. */
+  height: auto;
   display: block;
 }
 
@@ -603,6 +614,16 @@ a {
   transform-origin: left;
 }
 
+/* Compositor-driven progress bar (JS fallback in app.js for older browsers). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress span {
+      animation: progressGrow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
 .petals {
   position: fixed;
   inset: 0;
@@ -942,16 +963,16 @@ body.is-open .music-btn {
 /* Scroll reveal primitives (JS only) */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 1.1s var(--ease-out) var(--rd, 0s), transform 1.1s var(--ease-out) var(--rd, 0s);
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-out) var(--rd, 0s), transform 0.9s var(--ease-out) var(--rd, 0s);
 }
 
 .js [data-reveal="zoom"] {
-  transform: scale(0.95);
+  transform: scale(0.97);
 }
 
 .js [data-reveal="right"] {
-  transform: translateX(40px);
+  transform: translateY(24px);
 }
 
 .js [data-reveal].is-visible {
@@ -968,7 +989,9 @@ body.is-open .music-btn {
   align-items: center;
   min-height: 100svh;
   padding: calc(2.25rem + env(safe-area-inset-top, 0px)) 1.25rem 4rem;
-  overflow: hidden;
+  /* clip (not hidden) so the hero is not a scroll container and the
+     scroll-driven image drift below can follow the page scroll. */
+  overflow: clip;
   outline: none;
   background:
     radial-gradient(70% 50% at 50% 0%, rgba(214, 228, 236, 0.55), transparent 70%),
@@ -1042,7 +1065,7 @@ body.is-open .music-btn {
 .arch-frame {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: clip;
   border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px;
   background: var(--paper);
   box-shadow: 0 40px 70px -40px rgba(60, 45, 25, 0.5);
@@ -1062,7 +1085,7 @@ body.is-open .music-btn {
   height: 100%;
   object-fit: cover;
   object-position: 52% 62%;
-  transform: translate3d(0, var(--py, 0px), 0) scale(1.16);
+  transform: scale(1.16);
   transition: scale 3s var(--ease-out);
 }
 
@@ -1070,37 +1093,19 @@ body.is-open .music-btn {
   scale: 0.92;
 }
 
-.arch-leaf {
-  position: absolute;
-  z-index: 2;
-  width: 42%;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 8px rgba(60, 80, 50, 0.12));
-}
-
-.arch-leaf--tl {
-  top: 14%;
-  left: -18%;
-  transform-origin: 10% 10%;
-  rotate: -8deg;
-  animation: sway 8s ease-in-out infinite;
-}
-
-.arch-leaf--br {
-  right: -16%;
-  bottom: 4%;
-  transform-origin: 90% 90%;
-  rotate: 172deg;
-  animation: sway 9s ease-in-out -3s infinite;
-}
-
-.js .arch-leaf {
-  opacity: 0;
-  transition: opacity 1.4s var(--ease-out) 1.2s;
-}
-
-.js body.is-revealed .arch-leaf {
-  opacity: 1;
+/* Scroll-linked drift of the hero art. Runs on the compositor (no JS), so it
+   moves in lock-step with the finger instead of trailing behind it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .arch {
+      view-timeline-name: --arch;
+    }
+    .arch-img {
+      animation: archDrift linear both;
+      animation-timeline: --arch;
+      animation-range: exit 0% exit 100%;
+    }
+  }
 }
 
 .hero-copy {
@@ -1222,13 +1227,18 @@ body.is-open .music-btn {
   width: 46px;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 3px 4px rgba(90, 100, 110, 0.25));
   animation: fly var(--dur) linear var(--delay) infinite;
   animation-play-state: paused;
 }
 
 body.is-revealed .dove {
   animation-play-state: running;
+}
+
+/* Hero scrolled out of view: stop the doves entirely. */
+.hero.is-offscreen .dove,
+.hero.is-offscreen .dove-wing {
+  animation-play-state: paused;
 }
 
 .dove-body,
@@ -1335,12 +1345,6 @@ body.is-revealed .dove {
   color: var(--ink);
 }
 
-.invite-text .w {
-  display: inline-block;
-  white-space: pre;
-  transition: opacity 0.25s linear;
-}
-
 .ornament {
   display: flex;
   align-items: center;
@@ -1385,234 +1389,6 @@ body.is-revealed .dove {
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--sage);
-}
-
-.deco-leaf {
-  position: absolute;
-  width: clamp(110px, 18vw, 200px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.deco-leaf--left {
-  top: 8%;
-  left: -40px;
-  rotate: -20deg;
-  animation: sway 9s ease-in-out infinite;
-}
-
-.deco-leaf--right {
-  right: -40px;
-  bottom: 6%;
-  rotate: 160deg;
-  animation: sway 10s ease-in-out -4s infinite;
-}
-
-/* ---------------------------------------------------------------------
-   Save the date (dusk)
-   --------------------------------------------------------------------- */
-.dusk {
-  isolation: isolate;
-  overflow: hidden;
-  color: var(--cream-light);
-  text-align: center;
-  background: var(--dusk);
-}
-
-.dusk-media {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-}
-
-.dusk-img {
-  position: absolute;
-  inset: -14% 0;
-  width: 100%;
-  height: 128%;
-  object-fit: cover;
-  transform: translate3d(0, var(--py, 0px), 0);
-}
-
-.dusk::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(26, 24, 32, 0.86) 0%, rgba(30, 27, 36, 0.66) 45%, rgba(24, 22, 30, 0.9) 100%);
-}
-
-.twinkles {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.twinkles span {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #ffe8b0;
-  box-shadow: 0 0 10px 3px rgba(255, 220, 150, 0.6);
-  animation: twinkle var(--t, 3s) ease-in-out var(--td, 0s) infinite;
-}
-
-.dusk-inner {
-  max-width: 820px;
-}
-
-.cal {
-  max-width: 560px;
-  margin: 3rem auto 2.5rem;
-  padding: 1.6rem 1rem 1.4rem;
-  border: 1px solid rgba(230, 216, 184, 0.22);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.04);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.cal-month {
-  margin: 0 0 1rem;
-  font-family: var(--f-serif);
-  font-size: 1.25rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-}
-
-.cal-week {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-}
-
-.cal-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.cal-day small {
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(246, 240, 228, 0.55);
-}
-
-.cal-day b {
-  position: relative;
-  font-family: var(--f-serif);
-  font-size: clamp(1.35rem, 4.6vw, 2rem);
-  font-weight: 300;
-  color: rgba(246, 240, 228, 0.75);
-}
-
-.cal-day.is-target small {
-  color: var(--gold-2);
-}
-
-.cal-day.is-target b {
-  font-weight: 500;
-  color: #fff;
-}
-
-.cal-ring {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  width: 2.5em;
-  height: 1.9em;
-  overflow: visible;
-  translate: -50% -50%;
-}
-
-.cal-ring path {
-  fill: none;
-  stroke: var(--gold-2);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s var(--ease-io) 0.5s;
-}
-
-.cal.is-visible .cal-ring path {
-  stroke-dashoffset: 0;
-}
-
-.cal-heart {
-  position: absolute;
-  top: -0.9em;
-  right: -0.6em;
-  font-size: 0.5em;
-  color: #e9b8b0;
-  opacity: 0;
-  transform: scale(0.3);
-  transition: opacity 0.6s 1.9s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s;
-}
-
-.cal.is-visible .cal-heart {
-  opacity: 1;
-  transform: none;
-}
-
-.cal-time {
-  margin: 1.3rem 0 0;
-  font-family: var(--f-serif);
-  font-size: 1.15rem;
-  font-style: italic;
-  color: rgba(246, 240, 228, 0.85);
-}
-
-.countdown {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(0.5rem, 2vw, 1rem);
-  max-width: 560px;
-  margin: 0 auto 1rem;
-}
-
-.cd-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem 0.3rem 0.85rem;
-  border: 1px solid rgba(230, 216, 184, 0.2);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.cd-val {
-  display: block;
-  font-family: var(--f-serif);
-  font-size: clamp(2rem, 7.5vw, 3.4rem);
-  font-weight: 300;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: #fff;
-}
-
-.cd-val.tick {
-  animation: tick 0.6s var(--ease-out);
-}
-
-.cd-label {
-  margin-top: 0.45rem;
-  font-size: 0.58rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-}
-
-.cd-done {
-  font-family: var(--f-script);
-  font-size: 2.6rem;
-  color: var(--gold-2);
 }
 
 /* ---------------------------------------------------------------------
@@ -1723,119 +1499,6 @@ body.is-revealed .dove {
 }
 
 /* ---------------------------------------------------------------------
-   Schedule timeline
-   --------------------------------------------------------------------- */
-.schedule {
-  background: linear-gradient(180deg, var(--ivory), var(--paper) 50%, var(--ivory));
-}
-
-.timeline {
-  --tl: 0;
-  position: relative;
-  max-width: 660px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline::before,
-.timeline::after {
-  content: "";
-  position: absolute;
-  top: 0.9rem;
-  bottom: 0.9rem;
-  left: calc(5.6rem + 0.95rem);
-  width: 1px;
-}
-
-.timeline::before {
-  background: var(--line);
-}
-
-.timeline::after {
-  background: linear-gradient(var(--gold-2), var(--sage));
-  transform: scaleY(var(--tl));
-  transform-origin: top;
-}
-
-.tl-item {
-  display: grid;
-  grid-template-columns: 5.6rem 1.9rem 1fr;
-  align-items: start;
-  padding-bottom: 2.4rem;
-}
-
-.tl-item:last-child {
-  padding-bottom: 0;
-}
-
-.tl-time {
-  padding-top: 0.15rem;
-  font-family: var(--f-serif);
-  font-size: 1.3rem;
-  font-weight: 500;
-  text-align: right;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.tl-dot {
-  position: relative;
-  z-index: 1;
-  width: 13px;
-  height: 13px;
-  margin: 0.65rem auto 0;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background: var(--ivory);
-  transition: background-color 0.5s, box-shadow 0.5s, transform 0.5s var(--ease-out);
-}
-
-.tl-item.is-lit .tl-dot {
-  background: var(--gold);
-  box-shadow: 0 0 0 6px rgba(176, 141, 87, 0.16);
-  transform: scale(1.15);
-}
-
-.tl-body {
-  padding-left: 0.6rem;
-  opacity: 0.45;
-  transform: translateX(10px);
-  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-}
-
-.tl-item.is-lit .tl-body {
-  opacity: 1;
-  transform: none;
-}
-
-.tl-body h3 {
-  margin: 0;
-  font-family: var(--f-serif);
-  font-size: clamp(1.35rem, 3vw, 1.65rem);
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.tl-body p {
-  margin: 0.3rem 0 0;
-  color: var(--ink-2);
-}
-
-@media (max-width: 420px) {
-  .timeline::before,
-  .timeline::after {
-    left: calc(4.6rem + 0.85rem);
-  }
-  .tl-item {
-    grid-template-columns: 4.6rem 1.7rem 1fr;
-  }
-  .tl-time {
-    font-size: 1.1rem;
-  }
-}
-
-/* ---------------------------------------------------------------------
    Journey: parking & shuttle
    --------------------------------------------------------------------- */
 .journey-grid {
@@ -1852,7 +1515,6 @@ body.is-revealed .dove {
 }
 
 .journey-track {
-  --jp: 0;
   position: relative;
   padding-left: 66px;
 }
@@ -1872,25 +1534,22 @@ body.is-revealed .dove {
   inset: 0;
   border-radius: 3px;
   background: linear-gradient(var(--gold-2), var(--sage));
-  transform: scaleY(var(--jp));
   transform-origin: top;
 }
 
-.road-car {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  margin: -21px 0 0 -21px;
-  border: 1px solid var(--gold-2);
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--sage-deep);
-  box-shadow: 0 10px 20px -10px rgba(60, 45, 25, 0.5);
-  transform: translate3d(0, var(--jy, 0px), 0);
+/* The route line "draws" itself as you scroll, driven by the compositor.
+   Browsers without scroll-driven animations simply show the full line. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-track {
+      view-timeline-name: --journey;
+    }
+    .road-fill {
+      animation: roadFill linear both;
+      animation-timeline: --journey;
+      animation-range: entry 30% cover 70%;
+    }
+  }
 }
 
 .j-steps {
@@ -1917,7 +1576,7 @@ body.is-revealed .dove {
   transition: background-color 0.5s, box-shadow 0.5s;
 }
 
-.j-step.is-lit::before {
+.j-step.is-visible::before {
   background: var(--sage);
   border-color: var(--sage);
   box-shadow: 0 0 0 6px rgba(95, 115, 85, 0.16);
@@ -2040,11 +1699,11 @@ body.is-revealed .dove {
 }
 
 .js [data-tilt][data-reveal="right"]:not(.is-visible) {
-  transform: translateX(40px);
+  transform: translateY(24px);
 }
 
 .js [data-tilt][data-reveal] {
-  transition: transform 1.1s var(--ease-out) var(--rd, 0s), opacity 1.1s var(--ease-out) var(--rd, 0s);
+  transition: transform 0.9s var(--ease-out) var(--rd, 0s), opacity 0.9s var(--ease-out) var(--rd, 0s);
 }
 
 .js [data-tilt][data-reveal].is-visible {
@@ -2056,64 +1715,11 @@ body.is-revealed .dove {
 }
 
 .shuttle-title {
-  margin: 0 0 1rem;
+  margin: 0;
   font-family: var(--f-serif);
   font-size: 2rem;
   font-weight: 400;
   line-height: 1.1;
-}
-
-.shuttle-visual {
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #fbfaf6;
-}
-
-.van {
-  position: relative;
-}
-
-.van img {
-  width: 100%;
-  mix-blend-mode: multiply;
-}
-
-.js .van {
-  opacity: 0;
-  transform: translateX(-38%);
-  transition: transform 1.8s var(--ease-out) 0.25s, opacity 0.8s ease 0.25s;
-}
-
-.shuttle-card.is-visible .van {
-  opacity: 1;
-  transform: none;
-}
-
-.van-glint {
-  position: absolute;
-  width: 9%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 250, 225, 0.95) 0%, rgba(255, 236, 170, 0.5) 30%, transparent 70%);
-  opacity: 0;
-  translate: -50% -50%;
-  mix-blend-mode: screen;
-}
-
-.van-glint--a {
-  left: 44%;
-  top: 51%;
-}
-
-.van-glint--b {
-  left: 19%;
-  top: 54%;
-  width: 6%;
-}
-
-.shuttle-card.is-visible .van-glint {
-  animation: glint 1.4s ease-out 2.1s 2;
 }
 
 .specs {
@@ -2615,115 +2221,6 @@ body.is-revealed .dove {
 }
 
 /* ---------------------------------------------------------------------
-   Wishes marquee
-   --------------------------------------------------------------------- */
-.wishes {
-  overflow: hidden;
-  padding-inline: 0;
-}
-
-.wishes .section-head {
-  padding-inline: 1.25rem;
-}
-
-.wishes-stage {
-  display: grid;
-  gap: 1rem;
-}
-
-.marquee {
-  display: flex;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  flex-shrink: 0;
-  gap: 1rem;
-  padding-right: 1rem;
-  animation: marquee var(--dur, 50s) linear infinite;
-}
-
-.marquee--reverse .marquee-track {
-  animation-direction: reverse;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-.wish {
-  position: relative;
-  flex-shrink: 0;
-  width: min(80vw, 340px);
-  margin: 0;
-  padding: 1.6rem 1.5rem 1.3rem;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
-  box-shadow: 0 30px 50px -45px rgba(60, 45, 25, 0.6);
-}
-
-.wish::before {
-  content: "\201C";
-  position: absolute;
-  top: 0.2rem;
-  left: 1rem;
-  font-family: var(--f-serif);
-  font-size: 4.2rem;
-  line-height: 1;
-  color: var(--gold-soft);
-}
-
-.wish blockquote {
-  position: relative;
-  display: -webkit-box;
-  margin: 1rem 0 1rem;
-  overflow: hidden;
-  font-family: var(--f-serif);
-  font-size: 1.2rem;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--ink);
-  -webkit-line-clamp: 6;
-  -webkit-box-orient: vertical;
-}
-
-.wish figcaption {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--sage-deep);
-}
-
-.wishes-static {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  padding-inline: 1.25rem;
-}
-
-.wishes-empty {
-  margin: 0 auto;
-  padding: 0 1.25rem;
-  max-width: 480px;
-  font-family: var(--f-serif);
-  font-size: 1.2rem;
-  font-style: italic;
-  text-align: center;
-  color: var(--ink-2);
-}
-
-.wishes-cta {
-  margin-top: 2.5rem;
-}
-
-/* ---------------------------------------------------------------------
    Help & share
    --------------------------------------------------------------------- */
 .help-grid {
@@ -3048,38 +2545,30 @@ dialog.cards-dialog::backdrop {
   }
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.6);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-@keyframes tick {
+@keyframes archDrift {
   from {
-    opacity: 0.25;
-    transform: translateY(-35%);
+    translate: 0 0;
   }
   to {
-    opacity: 1;
-    transform: none;
+    translate: 0 5%;
   }
 }
 
-@keyframes glint {
-  0%,
-  100% {
-    opacity: 0;
-    scale: 0.4;
+@keyframes roadFill {
+  from {
+    transform: scaleY(0);
   }
-  35% {
-    opacity: 1;
-    scale: 1.2;
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes progressGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -3100,11 +2589,6 @@ dialog.cards-dialog::backdrop {
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
-  }
-}
 
 /* ---------------------------------------------------------------------
    Reduced motion: keep everything readable, remove movement
@@ -3122,9 +2606,7 @@ dialog.cards-dialog::backdrop {
     transition-delay: 0s !important;
   }
   .js [data-reveal],
-  .js .reveal-up,
-  .js .arch-leaf,
-  .js .van {
+  .js .reveal-up {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -3136,26 +2618,7 @@ dialog.cards-dialog::backdrop {
     clip-path: none;
   }
   .dove,
-  .petals,
-  .twinkles {
+  .petals {
     display: none;
-  }
-  .marquee {
-    flex-wrap: wrap;
-    justify-content: center;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .marquee-track {
-    flex-wrap: wrap;
-    justify-content: center;
-    animation: none !important;
-  }
-  .marquee-track[aria-hidden="true"] {
-    display: none;
-  }
-  .tl-body {
-    opacity: 1;
-    transform: none;
   }
 }

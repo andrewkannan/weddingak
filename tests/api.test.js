@@ -120,6 +120,13 @@ test('Wedding E-Card API end-to-end flow', async (t) => {
   assert.equal(updateRes.status, 200);
   assert.equal(updateRes.json.rsvp.guestsCount, 4);
 
+  // 5b. The e-card no longer sends wishes: updating without the field keeps the earlier wish
+  const updateNoWish = await request(server, 'PUT', `/api/rsvp/${code}`, {
+    body: { fullName: 'Daniel Lee', phone: '012-345 6789', guestsCount: 4 },
+  });
+  assert.equal(updateNoWish.status, 200);
+  assert.equal(updateNoWish.json.rsvp.wishes, 'Wishing you both a lifetime of joy!');
+
   // 6. Public wishes wall
   const wishes = await request(server, 'GET', '/api/wishes');
   assert.equal(wishes.status, 200);
